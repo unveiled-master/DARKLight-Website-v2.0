@@ -1,54 +1,71 @@
+.carouselWrapper{
+  width: 100%;
+  overflow: hidden;
+}
+
+.track{
+  display: flex;
+  overflow: scroll;
+  flex-flow: row nowrap;
+  scroll-snap-type: x mandatory;
+  gap: 1rem;
+  height: 100%;
+  margin: 0 0.5rem;
+}
+
+.track::-webkit-scrollbar{
+  display: none;
+}
+
+.card{
+  scroll-snap-align: start;
+  width: 75%;
+  border: 2px solid #023a5044;
+}
+
 .navAction{
   display: flex;
   gap: 0.5rem;
 }
 
-.track{
-  padding-inline: calc((100% - 50vw) / 2);
-  scroll-snap-type: x mandatory;
-}
-
-.card {
-  width: 180% !important;
-  scroll-snap-align: start !important;
-  height: 75dvh !important;
-}
-
-
-
-@media (min-width: 640px) {
-  .track{
-    padding-inline: calc((100% - 47vw) / 2);
-  }
-}
-@media (min-width: 768px) {
-  .track{
-    padding-inline: calc((100% - 416px) / 2);
-  }
-}
-@media (min-width: 1024px) {
-  .track{
-    padding-inline: calc((100% - 540px) / 2);
-  }
-}
-@media (min-width: 1280px) {
-  .track{
-    padding-inline: calc((100% - 608px) / 2);
-  }
-}
-@media (max-width: 700px) {
+@media (max-width: 1499px) {
   .card{
-    max-height: 90dvh;
+    background: rgb(17, 24, 39) !important;
+  }
+}
+
+@media (min-width: 1500px) {
+  .card{
+    height: 55vh;
+    object-fit: contain;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+  }
+
+  .imageContainer{
+    display: none !important;
+  }
+
+  .container{
+    background: rgb(17, 24, 39) !important;
+    padding: 0.5rem;
+    border-radius: 0.85rem;
+    border: 2px solid rgba(245, 245, 245, 0.137);
+    box-shadow: 2px 3px 300px 10px rgb(17, 24, 39);
   }
 }
 
 @media (max-width: 500px) {
+  .track{
+    gap: 0.5;
+  }
+
   .specs{
     display: none;
   }
 
   .card{
-    width: 160%;
+    width: 100%;
     scroll-snap-align: center;
   }
 
@@ -63,14 +80,5 @@
   .navAction{
     width: 100%;
     justify-content: space-between;
-  }
-
-  /* .card:hover .specs{
-    display: block;
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    background-color: #3636362d;
-    backdrop-filter: blur(4px);
-  } */
+  } 
 }

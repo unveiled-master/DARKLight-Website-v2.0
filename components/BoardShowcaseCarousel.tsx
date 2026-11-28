@@ -67,9 +67,9 @@ const BOARD_TIERS: Record<number, BoardTierMeta> = {
 };
 
 const CAROUSEL_SLIDES = [
-  { boardIndex: BOARDS.length - 1, isClone: true },
-  ...BOARDS.map((_, boardIndex) => ({ boardIndex, isClone: false })),
-  { boardIndex: 0, isClone: true },
+  ...BOARDS.slice(3, 5).map((_, boardIndex) => {return {board: _, boardIndex: boardIndex+3}}),
+  ...BOARDS.map((_, boardIndex) => {return {board: _, boardIndex}}),
+  ...BOARDS.slice(0, 2).map((_, boardIndex) => {return {board: _, boardIndex}}),
 ];
 
 const AUTO_SCROLL_DELAY = 6000; // 6 seconds per slide
@@ -77,13 +77,13 @@ const AUTO_SCROLL_DELAY = 6000; // 6 seconds per slide
 interface BoardShowcaseCarouselProps {
   onOpenPinout: (boardIndex: number) => void;
   activeBoard?: number;
-  onBoardChange?: (index: number) => void;
+  onBoardChange: (id: number) => void;
 }
 
 export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
   onOpenPinout,
-  activeBoard = 0,
-  onBoardChange,
+  activeBoard = 2,
+  onBoardChange
 }) => {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -101,6 +101,88 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
   );
   const [isFocused, setIsFocused] = useState(false);
 
+  
+  // R: Statemanagement for starting carousel index
+  const isJumping = useRef(false);
+  const startingIndex = useRef(2);
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  //R: Effect to immediately start the carousel at the prefered first slide
+  useEffect(() => {
+    const startingBoard = document.getElementById(String(startingIndex.current))
+    trackRef.current?.scrollBy({
+      left: startingBoard?.clientWidth
+    })
+    return;
+  }, [])
+
+  //R: Eventlistener to watch for scroll values on track
+  useEffect(() => {
+    const track = trackRef.current;
+
+    if (!track) return;
+
+    const watchScroll = () => {
+      if(isJumping.current) return;
+      const trackScrollLeft = track.scrollLeft;
+
+      const percentage = (trackScrollLeft/(track.scrollWidth - track.clientWidth)) * 100
+
+
+      if(trackScrollLeft <= 1){
+        const slide = track.querySelector(`#${CSS.escape('5')}`) as HTMLElement;
+        isJumping.current = true;
+        track.scrollLeft = slide?.offsetLeft;
+      } 
+
+      if(percentage > 91.23) {
+        const slide = track.querySelector(`#${CSS.escape('2')}`) as HTMLElement;
+        isJumping.current = true;
+        track.scrollLeft = slide?.offsetLeft;
+      }
+      isJumping.current = false;
+    }
+
+    track.addEventListener('scroll', watchScroll);
+    return () => {
+      track.removeEventListener('scroll', watchScroll)
+    }
+  }, [])
+
+  //R: Function to update tab pill after scroll
+  const updateTab = (id: number) => {
+    if(id>4){
+      onBoardChange(id-4);
+      return;
+    }
+    onBoardChange(id)
+  }
+
+  //R: Function to scroll to clicked slide
+  const scroll = useCallback((id: number, where: string='normal') => {
+    const track = trackRef.current;
+    updateTab(id);
+    if (!track) return;
+    // if(where === 'tab') {
+    //   const selectedSlide = document.querySelector(`[data-id="slide-${id}"]`) as HTMLElement;
+    //   track.scrollTo({
+    //     left: selectedSlide.offsetLeft,
+    //     behavior: 'smooth',
+    //   })
+    //   return;
+    // }
+    const selectedSlide = document.querySelector(`.slide-${id}`) as HTMLElement;
+
+    track.scrollTo({
+      left: selectedSlide.offsetLeft,
+      behavior: 'smooth',
+    })
+    // updateTab(id);
+
+  }, 
+  [currentIndex])
+
+
   // Honor prefers-reduced-motion changes dynamically
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -114,113 +196,39 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
     return () => mediaQuery.removeEventListener('change', handleMotionChange);
   }, []);
 
-  // Update scroll hints (affordance hints)
-  const updateScrollAffordances = useCallback(() => {
-    const scroller = scrollerRef.current;
-    if (!scroller) return;
+  const handlePrev = () => {
+    const track = trackRef.current;
+    const selectedSlide = document.querySelector('.slide-1') as HTMLElement;
+    track?.scrollBy({
+      left: -selectedSlide.offsetLeft,
+      behavior: 'smooth',
+    })
+  }
 
-    const { scrollLeft, scrollWidth, clientWidth } = scroller;
-    setCanScrollLeft(scrollLeft > 20);
-    setCanScrollRight(scrollLeft + clientWidth < scrollWidth - 20);
-  }, []);
-
-  const scrollToPhysicalSlide = useCallback((physicalIndex: number, behavior: ScrollBehavior) => {
-    const target = slideRefs.current[physicalIndex];
-    const scroller = scrollerRef.current;
-    if (!target || !scroller) return;
-
-    const scrollerRect = scroller.getBoundingClientRect();
-    const targetRect = target.getBoundingClientRect();
-    const targetLeft = scroller.scrollLeft + (targetRect.left - scrollerRect.left) - (scrollerRect.width - targetRect.width) / 2;
-
-    scroller.scrollTo({
-      left: Math.max(0, targetLeft),
-      behavior,
-    });
-  }, []);
-
-  // Scroll to a real board. Edge copies are used only for wrapping.
-  const scrollToSlide = useCallback((index: number, physicalIndex = index + 1) => {
-    if (index < 0 || index >= BOARDS.length) return;
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    scrollToPhysicalSlide(physicalIndex, prefersReducedMotion ? 'auto' : 'smooth');
-
-    setCurrentIndex(index);
-    onBoardChange?.(index);
-  }, [onBoardChange, scrollToPhysicalSlide]);
-
-  const handlePrev = useCallback(() => {
-    if (currentIndex === 0) {
-      scrollToSlide(BOARDS.length - 1, 0);
-    } else {
-      scrollToSlide(currentIndex - 1);
+  const handleNext = () => {
+    
+    // const track = trackRef.current;
+    // const selectedSlide = document.querySelector('.slide-1') as HTMLElement;
+    // track?.scrollBy({
+    //   left: selectedSlide.offsetLeft,
+    //   behavior: 'smooth',
+    // })
+    if(activeBoard === CAROUSEL_SLIDES.length -1) {
+      onBoardChange(activeBoard);
+      scroll(activeBoard, 'tab')
+    } else{
+      onBoardChange(activeBoard)
+      scroll(activeBoard, 'tab')
     }
-  }, [currentIndex, scrollToSlide]);
-
-  const handleNext = useCallback(() => {
-    if (currentIndex === BOARDS.length - 1) {
-      scrollToSlide(0, BOARDS.length + 1);
-    } else {
-      scrollToSlide(currentIndex + 1);
-    }
-  }, [currentIndex, scrollToSlide]);
+    console.log(activeBoard)
+  }
 
   // Keep external selection and the centered card in sync.
-  useEffect(() => {
-    if (activeBoard >= 0 && activeBoard < BOARDS.length && activeBoard !== currentIndex) {
-      scrollToSlide(activeBoard);
-    }
-  }, [activeBoard, currentIndex, scrollToSlide]);
-
-  // Start with the first real card centered, then loop at either edge after scrolling settles.
-  useEffect(() => {
-    const scroller = scrollerRef.current;
-    if (!scroller) return;
-
-    scrollToPhysicalSlide(1, 'auto');
-
-    let settleTimer: ReturnType<typeof setTimeout> | undefined;
-    const handleScrollEnd = () => {
-      if (settleTimer) clearTimeout(settleTimer);
-      settleTimer = setTimeout(() => {
-        const scrollerRect = scroller.getBoundingClientRect();
-        const center = scrollerRect.left + scroller.clientWidth / 2;
-        let nearestIndex = 0;
-        let nearestDistance = Number.POSITIVE_INFINITY;
-
-        slideRefs.current.forEach((slide, index) => {
-          if (!slide) return;
-          const rect = slide.getBoundingClientRect();
-          const distance = Math.abs(rect.left + rect.width / 2 - center);
-          if (distance < nearestDistance) {
-            nearestDistance = distance;
-            nearestIndex = index;
-          }
-        });
-
-        const logicalIndex = nearestIndex === 0
-          ? BOARDS.length - 1
-          : nearestIndex === BOARDS.length + 1
-            ? 0
-            : nearestIndex - 1;
-
-        setCurrentIndex(logicalIndex);
-        onBoardChange?.(logicalIndex);
-
-        if (nearestIndex === 0) {
-          scrollToPhysicalSlide(BOARDS.length, 'auto');
-        } else if (nearestIndex === BOARDS.length + 1) {
-          scrollToPhysicalSlide(1, 'auto');
-        }
-      }, 120);
-    };
-
-    scroller.addEventListener('scroll', handleScrollEnd, { passive: true });
-    return () => {
-      scroller.removeEventListener('scroll', handleScrollEnd);
-      if (settleTimer) clearTimeout(settleTimer);
-    };
-  }, [onBoardChange, scrollToPhysicalSlide]);
+  // useEffect(() => {
+  //   if (activeBoard >= 0 && activeBoard < BOARDS.length && activeBoard !== currentIndex) {
+  //     scroll(activeBoard);
+  //   }
+  // }, [activeBoard, currentIndex, scroll]);
 
   // Smooth auto-scroll timer: pauses on focus or drag
   useEffect(() => {
@@ -234,21 +242,6 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
 
     return () => clearInterval(timer);
   }, [isAutoPlaying, isFocused, isPointerDown, handleNext]);
-
-  // Scroll listener for affordances
-  useEffect(() => {
-    const scroller = scrollerRef.current;
-    if (!scroller) return;
-
-    updateScrollAffordances();
-    scroller.addEventListener('scroll', updateScrollAffordances, { passive: true });
-    window.addEventListener('resize', updateScrollAffordances);
-
-    return () => {
-      scroller.removeEventListener('scroll', updateScrollAffordances);
-      window.removeEventListener('resize', updateScrollAffordances);
-    };
-  }, [updateScrollAffordances]);
 
   // Keyboard navigation
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -353,23 +346,21 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
         <div 
           role="tablist" 
           aria-label="Select board"
-          className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2"
-        >
+          className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2">
           {BOARDS.map((board, idx) => {
             const meta = BOARD_TIERS[idx] || BOARD_TIERS[0];
-            const isActive = idx === currentIndex;
+            const isActive = idx === activeBoard;
             return (
               <button
                 key={idx}
                 role="tab"
                 aria-selected={isActive}
-                onClick={() => scrollToSlide(idx)}
+                onClick={() => scroll(idx, 'tab')}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-[transform,background-color,border-color,color,box-shadow] duration-300 whitespace-nowrap flex items-center gap-2 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
                   isActive
                     ? 'bg-gray-900 text-white border-brand-500/60 shadow-lg shadow-brand-500/10 ring-1 ring-brand-500/40'
                     : 'bg-gray-900/60 text-gray-400 border-gray-800/80 hover:bg-gray-800 hover:text-gray-200'
-                }`}
-              >
+                }`}>
                 <span
                   className={`w-2 h-2 rounded-full transition-transform duration-300 ${
                     isActive ? 'bg-brand-400 scale-125 animate-pulse' : 'bg-gray-600'
@@ -384,69 +375,35 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
       </div>
 
       {/* Main Carousel Wrapper with Affordance Edge Hints */}
-      <div className="relative w-full">
-        {/* Left Scroll Gradient Affordance */}
-        <div 
-          className={`pointer-events-none transition-opacity duration-300 ${
-            canScrollLeft ? 'opacity-100' : 'opacity-0'
-          }`}
-          aria-hidden="true"
-        />
-
-        {/* Right Scroll Gradient Affordance */}
-        <div 
-          className={` pointer-events-none transition-opacity duration-300 ${
-            canScrollRight ? 'opacity-100' : 'opacity-0'
-          }`}
-          aria-hidden="true"
-        />
+      <div className={styles.carouselWrapper}>
 
         {/* Horizontal Scroll Track */}
-        <div
-          ref={scrollerRef}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerCancel}
-          onPointerLeave={handlePointerUp}
-          className={`flex gap-3 sm:gap-5 overflow-x-auto snap-x snap-mandatory no-scrollbar py-3 cursor-grab active:cursor-grabbing ${styles.track}`}
-          style={{
-            scrollbarWidth: 'none',
-            msOverflowStyle: 'none',
-            WebkitOverflowScrolling: 'touch',
-          }}
-        >
-          {CAROUSEL_SLIDES.map(({ boardIndex, isClone }, physicalIndex) => {
-            const board = BOARDS[boardIndex];
-            const meta = BOARD_TIERS[boardIndex] || BOARD_TIERS[0];
-            const isActive = !isClone && boardIndex === currentIndex;
+        <div ref={trackRef} className={styles.track}>
+          {CAROUSEL_SLIDES.map((b) => {
+            const index = CAROUSEL_SLIDES.indexOf(b);
+            const board = b.board;
+            const boardIndex = b.boardIndex;
+            const meta = BOARD_TIERS[boardIndex]
 
             return (
               <div
-                key={isClone ? `clone-${physicalIndex}` : `board-${boardIndex}`}
-                ref={(el) => (slideRefs.current[physicalIndex] = el)}
-                role="group"
+                key={index}
+                id={String(index)}
                 aria-roledescription="slide"
                 aria-label={`Slide ${boardIndex + 1} of ${BOARDS.length}: ${board.title}`}
-                aria-hidden={isClone}
-                className={` ${styles.card} snap-center shrink-0 w-[50vw] sm:w-[47vw] md:w-[416px] lg:w-[540px] xl:w-[608px] rounded-xl bg-gradient-to-b from-gray-900/90 via-gray-900/70 to-gray-950/95 border transition-[border-color,opacity] duration-500 relative overflow-hidden backdrop-blur-md p-3 sm:p-4 lg:p-5 shadow-2xl group ${
-                  isActive
-                    ? 'border-gray-700/80 shadow-brand-500/5 ring-1 ring-white/5'
-                    : 'border-gray-800/80 opacity-85 hover:opacity-100'
-                }`}
-              >
+                className={`slide-${index} ${styles.card} snap-center shrink-0 w-[50vw] sm:w-[47vw] md:w-[416px] lg:w-[540px] xl:w-[608px] rounded-xl bg-gradient-to-b from-gray-900/90 via-gray-900/70 to-gray-950/95 border transition-[border-color,opacity] duration-500 relative overflow-hidden backdrop-blur-md p-3 sm:p-4 lg:p-5 shadow-2xl group `}
+                // { ![0,1,7,8].includes(index) ? `slide-${boardIndex}` : ''}
+                data-id={`slide-${boardIndex}`} style={{
+                  backgroundImage: `url(${board.image.url})`
+                }}>
                 {/* Background Ambient Glow */}
-                <div 
-                  className={`absolute -top-20 -right-20 w-56 h-56 bg-gradient-to-br ${meta.glowGradient} rounded-full blur-[55px] pointer-events-none`} 
-                  aria-hidden="true"
-                />
 
-                <div className="relative z-10 flex flex-col lg:flex-row items-center gap-4 lg:gap-6">
+                <div className={`relative z-10 flex flex-col lg:flex-row items-center gap-4 lg:gap-6`}>
                   {/* Left Column: Board Details & Specs */}
-                  <div className="w-full lg:w-1/2 flex flex-col justify-between min-w-0">
+                  <div className= {`${styles.container} w-full lg:w-1/2 flex flex-col justify-between min-w-0`}>
                     <div>
                       {/* Tier Chip & Meta */}
-                      <div className="flex flex-wrap items-center gap-1.5 mb-2">
+                      <div className={`flex flex-wrap items-center gap-1.5 mb-2`}>
                         <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold ${meta.badgeBg} ${meta.accentClass} border ${meta.badgeBorder}`}>
                           <Sparkles size={10} aria-hidden="true" />
                           {meta.tierBadge}
@@ -496,7 +453,6 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
                     <div className="flex flex-wrap items-center gap-2 pt-2.5 border-t border-gray-800/80">
                       <button
                         onClick={() => onOpenPinout(boardIndex)}
-                        tabIndex={isClone ? -1 : undefined}
                         className="px-3 py-1.5 bg-brand-600 hover:bg-brand-500 text-white rounded-lg font-semibold text-[11px] sm:text-xs transition-[transform,background-color,box-shadow] duration-200 flex items-center justify-center gap-1 group/btn shadow-lg shadow-brand-600/20 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
                       >
                         <Cpu size={13} aria-hidden="true" />
@@ -519,7 +475,7 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
                   </div>
 
                   {/* Right Column: Visual Board Presentation */}
-                  <div className="w-full lg:w-1/2">
+                  <div className={`${styles.imageContainer} w-full lg:w-1/2`}>
                     <div className="relative rounded-lg overflow-hidden border border-gray-800 bg-gray-950 shadow-2xl h-[158px] sm:h-[191px] lg:h-[236px] group/img">
                       {/* Board Photography with Smooth Zoom */}
                       <img
@@ -593,7 +549,7 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
           {BOARDS.map((_, dotIdx) => (
             <button
               key={dotIdx}
-              onClick={() => scrollToSlide(dotIdx)}
+              onClick={() => scroll(dotIdx)}
               aria-label={`Go to slide ${dotIdx + 1}`}
               className={`h-2 rounded-full transition-[width,background-color] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
                 dotIdx === currentIndex
