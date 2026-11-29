@@ -204,11 +204,10 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
       left: -selectedSlide.offsetLeft,
       behavior: 'smooth',
     })
-    console.log(activeBoard-1)
+    updateTab(activeBoard-1)
   }
 
   const handleNext = () => {
-    
     const track = trackRef.current;
     const selectedSlide = document.querySelector('.slide-1') as HTMLElement;
     track?.scrollBy({
