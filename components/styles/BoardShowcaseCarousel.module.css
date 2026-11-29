@@ -59,7 +59,7 @@
 
 @media (max-width: 500px) {
   .track{
-    gap: 0.5;
+    gap: 0.5rem;
   }
 
   .specs{
