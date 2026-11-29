@@ -128,14 +128,13 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
 
       const percentage = (trackScrollLeft/(track.scrollWidth - track.clientWidth)) * 100
 
-
       if(trackScrollLeft <= 1){
         const slide = track.querySelector(`#${CSS.escape('5')}`) as HTMLElement;
         isJumping.current = true;
         track.scrollLeft = slide?.offsetLeft;
       } 
 
-      if(percentage > 91.23) {
+      if(percentage >= 87.5) {
         const slide = track.querySelector(`#${CSS.escape('2')}`) as HTMLElement;
         isJumping.current = true;
         track.scrollLeft = slide?.offsetLeft;
@@ -153,6 +152,10 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
   const updateTab = (id: number) => {
     if(id>=5){
       onBoardChange(0);
+      return;
+    } 
+    else if(id<0){
+      onBoardChange(4);
       return;
     }
     onBoardChange(id)
@@ -202,6 +205,7 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
       left: -selectedSlide.offsetLeft,
       behavior: 'smooth',
     })
+    console.log(activeBoard-1)
   }
 
   const handleNext = () => {
@@ -220,7 +224,6 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
     //   onBoardChange(activeBoard)
     //   scroll(activeBoard, 'tab')
     // }
-    console.log(activeBoard)
   }
 
   // Keep external selection and the centered card in sync.
@@ -527,7 +530,7 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
             <div
               className="h-full bg-gradient-to-r from-brand-500 to-cyan-400 rounded-full transition-[width] duration-500"
               style={{
-                width: `${((currentIndex + 1) / BOARDS.length) * 100}%`,
+                width: `${((activeBoard) / BOARDS.length) * 100}%`,
               }}
             />
           </div>
@@ -546,7 +549,7 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
         </div>
 
         {/* Indicator Dots */}
-        <div className="flex items-center gap-2">
+        {/* <div className="flex items-center gap-2">
           {BOARDS.map((_, dotIdx) => (
             <button
               key={dotIdx}
@@ -559,7 +562,7 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
               }`}
             />
           ))}
-        </div>
+        </div> */}
       </div>
 
       {/* Controls: Counter, Play/Pause Toggle & Prev/Next Buttons */}
