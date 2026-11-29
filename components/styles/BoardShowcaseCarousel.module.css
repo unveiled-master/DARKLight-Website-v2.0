@@ -19,7 +19,7 @@
 }
 
 .card{
-  scroll-snap-align: start;
+  scroll-snap-align: start !important;
   width: 75%;
   border: 2px solid #023a5044;
 }
@@ -69,7 +69,7 @@
 
   .card{
     width: 100% !important;
-    scroll-snap-align: center !important;
+    /* scroll-snap-align: center !important; */
   }
 
   .actions{

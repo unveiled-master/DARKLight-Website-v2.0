@@ -104,12 +104,11 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
   
   // R: Statemanagement for starting carousel index
   const isJumping = useRef(false);
-  const startingIndex = useRef(activeBoard);
   const trackRef = useRef<HTMLDivElement>(null);
 
   //R: Effect to immediately start the carousel at the prefered first slide
   useEffect(() => {
-    const startingBoard = document.getElementById(String(startingIndex.current))
+    const startingBoard = document.getElementById(String(activeBoard))
     trackRef.current?.scrollBy({
       left: startingBoard?.clientWidth
     })
@@ -573,7 +572,7 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
         </Link>
         <div className={styles.navAction}>
           <div className="px-3.5 py-2 rounded-xl bg-gray-900 border border-gray-800 text-gray-400 font-mono text-xs sm:text-sm font-medium tracking-wider tabular-nums flex items-center gap-1.5">
-            <span className="text-white font-bold">{String(currentIndex + 1).padStart(2, '0')}</span>
+            <span className="text-white font-bold">{String(activeBoard + 1).padStart(2, '0')}</span>
             <span className="text-gray-600">/</span>
             <span>{String(BOARDS.length).padStart(2, '0')}</span>
             {isAutoPlaying && (
