@@ -59,8 +59,8 @@
 
 @media (max-width: 500px) {
   .track{
-    gap: 0.5rem;
-    margin: 0rem;
+    gap: 0.5rem !important;
+    margin: 0rem !important;
   }
 
   .specs{
