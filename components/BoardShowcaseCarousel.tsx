@@ -104,7 +104,7 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
   
   // R: Statemanagement for starting carousel index
   const isJumping = useRef(false);
-  const startingIndex = useRef(2);
+  const startingIndex = useRef(activeBoard);
   const trackRef = useRef<HTMLDivElement>(null);
 
   //R: Effect to immediately start the carousel at the prefered first slide
@@ -151,8 +151,8 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
 
   //R: Function to update tab pill after scroll
   const updateTab = (id: number) => {
-    if(id>4){
-      onBoardChange(id-4);
+    if(id>=5){
+      onBoardChange(0);
       return;
     }
     onBoardChange(id)
@@ -161,16 +161,15 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
   //R: Function to scroll to clicked slide
   const scroll = useCallback((id: number, where: string='normal') => {
     const track = trackRef.current;
-    updateTab(id);
     if (!track) return;
-    // if(where === 'tab') {
-    //   const selectedSlide = document.querySelector(`[data-id="slide-${id}"]`) as HTMLElement;
-    //   track.scrollTo({
-    //     left: selectedSlide.offsetLeft,
-    //     behavior: 'smooth',
-    //   })
-    //   return;
-    // }
+    if(where === 'tab') {
+      const selectedSlide = document.querySelector(`[data-id="slide-${id}"]`) as HTMLElement;
+      track.scrollTo({
+        left: selectedSlide.offsetLeft,
+        behavior: 'smooth',
+      })
+      return;
+    }
     const selectedSlide = document.querySelector(`.slide-${id}`) as HTMLElement;
 
     track.scrollTo({
@@ -180,7 +179,7 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
     // updateTab(id);
 
   }, 
-  [currentIndex])
+  [activeBoard])
 
 
   // Honor prefers-reduced-motion changes dynamically
@@ -207,19 +206,20 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
 
   const handleNext = () => {
     
-    // const track = trackRef.current;
-    // const selectedSlide = document.querySelector('.slide-1') as HTMLElement;
-    // track?.scrollBy({
-    //   left: selectedSlide.offsetLeft,
-    //   behavior: 'smooth',
-    // })
-    if(activeBoard === CAROUSEL_SLIDES.length -1) {
-      onBoardChange(activeBoard);
-      scroll(activeBoard, 'tab')
-    } else{
-      onBoardChange(activeBoard)
-      scroll(activeBoard, 'tab')
-    }
+    const track = trackRef.current;
+    const selectedSlide = document.querySelector('.slide-1') as HTMLElement;
+    track?.scrollBy({
+      left: selectedSlide.offsetLeft,
+      behavior: 'smooth',
+    })
+    updateTab(activeBoard+1);
+    // if(activeBoard === CAROUSEL_SLIDES.length -1) {
+    //   onBoardChange(activeBoard);
+    //   scroll(activeBoard, 'tab')
+    // } else{
+    //   onBoardChange(activeBoard)
+    //   scroll(activeBoard, 'tab')
+    // }
     console.log(activeBoard)
   }
 
@@ -393,7 +393,8 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
                 aria-label={`Slide ${boardIndex + 1} of ${BOARDS.length}: ${board.title}`}
                 className={`slide-${index} ${styles.card} snap-center shrink-0 w-[50vw] sm:w-[47vw] md:w-[416px] lg:w-[540px] xl:w-[608px] rounded-xl bg-gradient-to-b from-gray-900/90 via-gray-900/70 to-gray-950/95 border transition-[border-color,opacity] duration-500 relative overflow-hidden backdrop-blur-md p-3 sm:p-4 lg:p-5 shadow-2xl group `}
                 // { ![0,1,7,8].includes(index) ? `slide-${boardIndex}` : ''}
-                data-id={`slide-${boardIndex}`} style={{
+                data-id={`slide-${boardIndex}`} 
+                style={{
                   backgroundImage: `url(${board.image.url})`
                 }}>
                 {/* Background Ambient Glow */}
