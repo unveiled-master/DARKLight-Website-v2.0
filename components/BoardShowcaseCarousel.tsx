@@ -150,8 +150,7 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
 
       // Infinite carousel correction
       const trackScrollLeft = track.scrollLeft;
-      const percentage =
-        (trackScrollLeft / (track.scrollWidth - track.clientWidth)) * 100;
+      const percentage = (trackScrollLeft / (track.scrollWidth - track.clientWidth)) * 100;
 
       if (trackScrollLeft <= 1) {
         const slide = track.querySelector('#5') as HTMLElement;
@@ -160,9 +159,9 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
           isJumping.current = true;
           track.scrollLeft = slide.offsetLeft;
 
-          requestAnimationFrame(() => {
-            isJumping.current = false;
-          });
+          // requestAnimationFrame(() => {
+          //   isJumping.current = false;
+          // });
         }
       }
     }
@@ -172,6 +171,7 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
       track.removeEventListener('scroll', changeBoardTabOnScroll);
     }
   }, [])
+  
   useEffect(() => {
     const track = trackRef.current;
 
@@ -192,7 +192,11 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
         track.scrollLeft = slide?.offsetLeft;
       } 
 
-      if(percentage >= 87.5) {
+      if(percentage >= 91.25) {
+        const slide = track.querySelector(`#${CSS.escape('2')}`) as HTMLElement;
+        isJumping.current = true;
+        track.scrollLeft = slide?.offsetLeft;
+      } else if(percentage >=87.5 && window.innerWidth <= 600) {
         const slide = track.querySelector(`#${CSS.escape('2')}`) as HTMLElement;
         isJumping.current = true;
         track.scrollLeft = slide?.offsetLeft;
