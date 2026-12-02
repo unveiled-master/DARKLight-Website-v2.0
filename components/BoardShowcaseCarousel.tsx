@@ -106,12 +106,6 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
   const isJumping = useRef(false);
   const trackRef = useRef<HTMLDivElement>(null);
 
-  // DEBUGGING
-  useEffect(() => {
-    console.log(activeBoard);
-    console.log(CAROUSEL_SLIDES)
-  }, [])
-
   //R: Effect to immediately start the carousel at the prefered first slide
   useEffect(() => {
     const track = trackRef.current;
@@ -126,9 +120,68 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
     const track = trackRef.current;
 
     if (!track) return;
+    const changeBoardTabOnScroll = () => {
+      const trackCenter = track.scrollLeft + track.clientWidth / 2;
+
+      let closestSlide: HTMLElement | null = null;
+      let closestDistance = Infinity;
+
+      for(const slide of track.querySelectorAll<HTMLElement>('[data-id^="slide-"]')){
+        
+        const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+        const distance = Math.abs(trackCenter - slideCenter);
+
+        if (distance < closestDistance) {
+          closestDistance = distance;
+          closestSlide = slide;
+        }
+      }
+
+      if (!closestSlide) return;
+
+      const boardIndex = Number(
+        closestSlide.dataset.id?.replace('slide-', '')
+      );
+
+      if (!Number.isNaN(boardIndex)) {
+        onBoardChange(boardIndex);
+        setCurrentIndex(boardIndex);
+      }
+
+      // Infinite carousel correction
+      const trackScrollLeft = track.scrollLeft;
+      const percentage =
+        (trackScrollLeft / (track.scrollWidth - track.clientWidth)) * 100;
+
+      if (trackScrollLeft <= 1) {
+        const slide = track.querySelector('#5') as HTMLElement;
+
+        if (slide) {
+          isJumping.current = true;
+          track.scrollLeft = slide.offsetLeft;
+
+          requestAnimationFrame(() => {
+            isJumping.current = false;
+          });
+        }
+      }
+    }
+    track.addEventListener('scroll', changeBoardTabOnScroll);
+
+    return () => {
+      track.removeEventListener('scroll', changeBoardTabOnScroll);
+    }
+  }, [])
+  useEffect(() => {
+    const track = trackRef.current;
+
+    if (!track) return;
 
     const watchScroll = () => {
       if(isJumping.current) return;
+      const slide = document.querySelector('[data-id="slide-1"]');
+      if (!slide) return;
+
       const trackScrollLeft = track.scrollLeft;
 
       const percentage = (trackScrollLeft/(track.scrollWidth - track.clientWidth)) * 100
