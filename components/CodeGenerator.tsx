@@ -64,7 +64,7 @@ export const CodeGenerator: React.FC = () => {
       {/* Configuration Panel */}
       <div className="bg-gray-800/50 border border-gray-700 rounded-xl p-6 h-fit">
         <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
-          <Settings size={20} className="text-brand-400" />
+          <Settings size={20} className="text-gray-400" />
           Configuration
         </h3>
 
@@ -77,7 +77,7 @@ export const CodeGenerator: React.FC = () => {
                   key={t}
                   onClick={() => setType(t)}
                   className={`px-3 py-2 rounded text-sm font-medium transition-colors text-left flex items-center gap-2 ${
-                    type === t ? 'bg-brand-600 text-white' : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
+                    type === t ? 'bg-gray-600 text-white' : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
                   }`}
                 >
                   {type === t && <Layers size={14} />}
@@ -94,7 +94,7 @@ export const CodeGenerator: React.FC = () => {
                   type="text" 
                   value={variableName}
                   onChange={(e) => setVariableName(e.target.value)}
-                  className="w-full bg-gray-900 border border-gray-700 rounded px-3 py-2 text-white focus:border-brand-500 focus:outline-none"
+                  className="w-full bg-gray-900 border border-gray-700 rounded px-3 py-2 text-white focus:border-gray-500 focus:outline-none"
                 />
              </div>
              
@@ -104,7 +104,7 @@ export const CodeGenerator: React.FC = () => {
                   <select 
                     value={pin}
                     onChange={(e) => setPin(e.target.value)}
-                    className="w-full bg-gray-900 border border-gray-700 rounded px-3 py-2 text-white focus:border-brand-500 focus:outline-none"
+                    className="w-full bg-gray-900 border border-gray-700 rounded px-3 py-2 text-white focus:border-gray-500 focus:outline-none"
                   >
                     <option value="PTA0">PTA0</option>
                     <option value="PTA5">PTA5</option>
@@ -129,7 +129,7 @@ export const CodeGenerator: React.FC = () => {
                 max={type === 'PwmOut' ? "1" : "100"}
                 value={extraParam}
                 onChange={(e) => setExtraParam(e.target.value)}
-                className="w-full bg-gray-900 border border-gray-700 rounded px-3 py-2 text-white focus:border-brand-500 focus:outline-none"
+                className="w-full bg-gray-900 border border-gray-700 rounded px-3 py-2 text-white focus:border-gray-500 focus:outline-none"
               />
             </div>
           )}

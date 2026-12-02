@@ -40,7 +40,7 @@ export const Tools: React.FC = () => {
     //     {/* Pinout Section */}
     //     <section className="mb-20">
     //       <div className="flex items-center gap-3 mb-8">
-    //         <div className="p-3 bg-brand-900/30 rounded-lg text-brand-400">
+    //         <div className="p-3 bg-gray-900/30 rounded-lg text-gray-400">
     //           <Cpu size={24} />
     //         </div>
     //         <div>
@@ -60,7 +60,7 @@ export const Tools: React.FC = () => {
     //     {/* Code Generator Section */}
     //     <section className="mb-12">
     //       <div className="flex items-center gap-3 mb-8">
-    //         <div className="p-3 bg-blue-900/30 rounded-lg text-blue-400">
+    //         <div className="p-3 bg-gray-900/30 rounded-lg text-gray-400">
     //           <Terminal size={24} />
     //         </div>
     //         <div>

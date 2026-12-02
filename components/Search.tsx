@@ -85,14 +85,14 @@ export const Search: React.FC<SearchProps> = ({ isOpen, onClose }) => {
               className="w-full flex items-center justify-between p-3 hover:bg-gray-800 rounded-lg group transition-colors text-left"
             >
               <div>
-                <h4 className="text-brand-400 font-semibold group-hover:text-brand-300">
+                <h4 className="text-gray-400 font-semibold group-hover:text-gray-300">
                   {result.title}
                 </h4>
                 <span className="text-xs text-gray-500 uppercase tracking-wider">
                   {result.category}
                 </span>
               </div>
-              <ChevronRight className="text-gray-600 group-hover:text-brand-400" size={16} />
+              <ChevronRight className="text-gray-600 group-hover:text-gray-400" size={16} />
             </button>
           ))}
           {!query && (

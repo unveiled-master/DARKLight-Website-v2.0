@@ -47,7 +47,7 @@ const PinHeader = ({ position, count = 8, side = 'left' }: { position: [number, 
   // Create an array of pins
   const pins = Array.from({ length: count });
   const plasticColor = "#111";
-  const metalColor = "#FFD700"; // Gold
+  const metalColor = "#9ca3af";
 
   return (
     <group position={position}>
@@ -98,7 +98,7 @@ const Chip = ({ position, size, rotation = 0, label }: { position: [number, numb
 }
 
 const SMDComponent = ({ position, rotation = 0, type = 'resistor' }: { position: [number, number, number], rotation?: number, type?: 'resistor' | 'capacitor' }) => {
-    const color = type === 'resistor' ? '#000' : '#8B4513'; // Black for resistor, brown for cap
+    const color = type === 'resistor' ? '#000000' : '#4b5563';
     return (
         <mesh position={position} rotation={[0, rotation, 0]}>
             <boxGeometry args={[0.08, 0.04, 0.04]} />
@@ -160,7 +160,7 @@ const BoardMesh = (props: any) => {
       {[[-1.1, 0, -2.1], [1.1, 0, -2.1], [-1.1, 0, 2.1], [1.1, 0, 2.1]].map((pos, i) => (
           <mesh key={i} position={[pos[0], 0, pos[2]] as [number, number, number]}>
                <cylinderGeometry args={[0.12, 0.12, 0.1, 16]} />
-               <meshStandardMaterial color="#b87333" metalness={1} roughness={0.3} /> {/* Copper/Gold rim */}
+               <meshStandardMaterial color="#6b7280" metalness={1} roughness={0.3} />
           </mesh>
       ))}
 
@@ -212,11 +212,11 @@ const BoardMesh = (props: any) => {
       {/* Status LEDs */}
       <mesh position={[-0.9, 0.06, -1.5]}>
           <boxGeometry args={[0.05, 0.02, 0.05]} />
-          <meshStandardMaterial color="#00ff00" emissive="#00ff00" emissiveIntensity={2} />
+          <meshStandardMaterial color="#d1d5db" emissive="#9ca3af" emissiveIntensity={0.5} />
       </mesh>
        <mesh position={[-0.9, 0.06, -1.4]}>
           <boxGeometry args={[0.05, 0.02, 0.05]} />
-          <meshStandardMaterial color="#ff0000" emissive="#ff0000" emissiveIntensity={0} />
+          <meshStandardMaterial color="#6b7280" emissive="#4b5563" emissiveIntensity={0} />
       </mesh>
 
       {/* Silk Screen Lines (Simple geometry for visuals) */}
@@ -241,7 +241,7 @@ export const BoardModel: React.FC = () => {
             <Canvas shadows camera={{ position: [4, 4, 4], fov: 45 }}>
                 <ambientLight intensity={0.5} />
                 <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} intensity={1000} castShadow />
-                <pointLight position={[-10, -10, -10]} intensity={500} color="#2dd4bf" /> {/* Teal reflection */}
+                <pointLight position={[-10, -10, -10]} intensity={500} color="#9ca3af" />
                 
                 <Environment preset="city" />
                 

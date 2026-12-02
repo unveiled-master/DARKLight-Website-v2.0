@@ -14,12 +14,12 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch, mobileMenuOpen, se
   const isActive = (path: string) => {
   if (path === '/') {
     return location.pathname === '/'
-      ? 'text-brand-400'
+      ? 'text-gray-400'
       : 'text-gray-300 hover:text-white';
   }
 
   return location.pathname.startsWith(path)
-    ? 'text-brand-400'
+    ? 'text-gray-400'
     : 'text-gray-300 hover:text-white';
 };
 
@@ -27,9 +27,9 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch, mobileMenuOpen, se
     <header className="sticky top-0 z-40 w-full border-b border-gray-800 bg-gray-900/80 backdrop-blur">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <Link to="/" className="flex items-center space-x-2">
-          <Cpu className="text-brand-500" size={28} />
+          <Cpu className="text-gray-500" size={28} />
           <span className="text-xl font-bold tracking-tight text-white">
-            Dark<span className="text-brand-500">Light</span>
+            Dark<span className="text-gray-500">Light</span>
           </span>
         </Link>
 

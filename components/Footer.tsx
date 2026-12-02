@@ -22,10 +22,10 @@ export const Footer: React.FC = () => {
           <div>
             <h3 className="text-lg font-bold text-white mb-4">Resources</h3>
             <ul className="space-y-2 text-sm text-gray-400">
-              <li><Link to="/learn" className="hover:text-brand-400 transition-colors">Learn</Link></li>
-              <li><Link to="/community" className="hover:text-brand-400 transition-colors">Downloads & Examples</Link></li>
-              <li><a href="#" onClick={(e) => { e.preventDefault(); alert("API Reference available in Learn section."); }} className="hover:text-brand-400 transition-colors">API Reference</a></li>
-              <li><a href="#" onClick={(e) => { e.preventDefault(); alert("Schematics download requires login."); }} className="hover:text-brand-400 transition-colors">Hardware Schematics</a></li>
+              <li><Link to="/learn" className="hover:text-gray-400 transition-colors">Learn</Link></li>
+              <li><Link to="/community" className="hover:text-gray-400 transition-colors">Downloads & Examples</Link></li>
+              <li><a href="#" onClick={(e) => { e.preventDefault(); alert("API Reference available in Learn section."); }} className="hover:text-gray-400 transition-colors">API Reference</a></li>
+              <li><a href="#" onClick={(e) => { e.preventDefault(); alert("Schematics download requires login."); }} className="hover:text-gray-400 transition-colors">Hardware Schematics</a></li>
             </ul>
           </div>
           <div>

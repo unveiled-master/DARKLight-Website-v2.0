@@ -189,14 +189,14 @@ export const ImageCarousel: React.FC<ImageCarouselProps> = ({
 
       <button
         onClick={prev}
-        className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-black/40 border border-white/10 text-white hover:bg-brand-600 hover:scale-105 transition-all duration-300 opacity-0 group-hover:opacity-100"
+        className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-black/40 border border-white/10 text-white hover:bg-gray-600 hover:scale-105 transition-all duration-300 opacity-0 group-hover:opacity-100"
       >
         <ChevronLeft size={24} />
       </button>
 
       <button
         onClick={next}
-        className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-black/40 border border-white/10 text-white hover:bg-brand-600 hover:scale-105 transition-all duration-300 opacity-0 group-hover:opacity-100"
+        className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-black/40 border border-white/10 text-white hover:bg-gray-600 hover:scale-105 transition-all duration-300 opacity-0 group-hover:opacity-100"
       >
         <ChevronRight size={24} />
       </button>

@@ -57,10 +57,10 @@ export const PinoutDiagram: React.FC = () => {
 
     // Color coding based on primary capability
     let pinColor = "bg-gray-700 hover:bg-gray-600";
-    if (isPWM) pinColor = "bg-purple-900/80 hover:bg-purple-800 border-purple-500/50";
-    else if (isADC) pinColor = "bg-blue-900/80 hover:bg-blue-800 border-blue-500/50";
+    if (isPWM) pinColor = "bg-gray-900/80 hover:bg-gray-800 border-gray-500/50";
+    else if (isADC) pinColor = "bg-gray-900/80 hover:bg-gray-800 border-gray-500/50";
     
-    if (isSelected) pinColor = "bg-brand-600 border-brand-400 ring-2 ring-brand-400/50";
+    if (isSelected) pinColor = "bg-gray-600 border-gray-400 ring-2 ring-gray-400/50";
 
     return (
       <button
@@ -84,8 +84,8 @@ export const PinoutDiagram: React.FC = () => {
         {/* Visual Board Representation */}
         <div className="flex-1 flex flex-col items-center">
           <div className="text-gray-400 mb-4 text-sm flex gap-4">
-             <div className="flex items-center gap-1"><div className="w-3 h-3 bg-blue-900 rounded border border-blue-500/50"></div> Analog (ADC)</div>
-             <div className="flex items-center gap-1"><div className="w-3 h-3 bg-purple-900 rounded border border-purple-500/50"></div> PWM</div>
+             <div className="flex items-center gap-1"><div className="w-3 h-3 bg-gray-900 rounded border border-gray-500/50"></div> Analog (ADC)</div>
+             <div className="flex items-center gap-1"><div className="w-3 h-3 bg-gray-900 rounded border border-gray-500/50"></div> PWM</div>
              <div className="flex items-center gap-1"><div className="w-3 h-3 bg-gray-700 rounded border border-gray-600"></div> Digital I/O</div>
           </div>
 
@@ -117,14 +117,14 @@ export const PinoutDiagram: React.FC = () => {
         {/* Info Panel */}
         <div className="lg:w-80 bg-gray-800/50 rounded-xl border border-gray-700 p-6 flex flex-col">
           <h3 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
-            <Info size={20} className="text-brand-400" />
+            <Info size={20} className="text-gray-400" />
             Pin Details
           </h3>
           
           {selectedPin ? (
             <div className="animate-in fade-in slide-in-from-right-4 duration-300">
               <div className="mb-6">
-                <span className="text-5xl font-mono font-bold text-brand-500">{selectedPin.name}</span>
+                <span className="text-5xl font-mono font-bold text-gray-500">{selectedPin.name}</span>
                 <span className="block text-gray-500 text-sm mt-1">Physical Pin: {selectedPin.id}</span>
               </div>
               
@@ -133,10 +133,10 @@ export const PinoutDiagram: React.FC = () => {
                 <div className="flex flex-wrap gap-2">
                   {selectedPin.capabilities.map(cap => (
                     <span key={cap} className="px-2 py-1 bg-gray-700 rounded text-xs text-white border border-gray-600 flex items-center gap-1">
-                      {cap === 'PwmOut' && <Zap size={10} className="text-yellow-400" />}
-                      {cap === 'AnalogIn' && <Activity size={10} className="text-blue-400" />}
-                      {cap === 'InterruptIn' && <Radio size={10} className="text-red-400" />}
-                      {cap === 'DigitalOut' && <Minimize2 size={10} className="text-green-400" />}
+                      {cap === 'PwmOut' && <Zap size={10} className="text-gray-400" />}
+                      {cap === 'AnalogIn' && <Activity size={10} className="text-gray-400" />}
+                      {cap === 'InterruptIn' && <Radio size={10} className="text-gray-400" />}
+                      {cap === 'DigitalOut' && <Minimize2 size={10} className="text-gray-400" />}
                       {cap}
                     </span>
                   ))}

@@ -77,7 +77,7 @@ export const Learn: React.FC = () => {
             className="scroll-mt-24"
           >
             <div className="flex items-center gap-2 mb-6">
-              <span className="text-brand-500 text-sm font-mono uppercase tracking-wider">
+              <span className="text-gray-500 text-sm font-mono uppercase tracking-wider">
                 {doc.category}
               </span>
 
@@ -112,7 +112,7 @@ export const Learn: React.FC = () => {
           {/* Getting Started */}
           <div>
             <h5 className="font-bold text-white mb-3 flex items-center gap-2">
-              <BookOpen size={16} className="text-brand-500" />
+              <BookOpen size={16} className="text-gray-500" />
               Getting Started
             </h5>
 
@@ -122,7 +122,7 @@ export const Learn: React.FC = () => {
                   to="/learn/installation-setup"
                   className={`block pl-4 py-1 text-sm border-l-2 transition-colors ${
                     pageSlug === 'installation-setup'
-                      ? 'border-brand-500 text-brand-400'
+                      ? 'border-gray-500 text-gray-400'
                       : 'border-transparent text-gray-400 hover:text-white hover:border-gray-600'
                   }`}
                   onClick={(e) => {
@@ -139,7 +139,7 @@ export const Learn: React.FC = () => {
                   to="/learn/getting-started"
                   className={`block pl-4 py-1 text-sm border-l-2 transition-colors ${
                     pageSlug === 'getting-started'
-                      ? 'border-brand-500 text-brand-400'
+                      ? 'border-gray-500 text-gray-400'
                       : 'border-transparent text-gray-400 hover:text-white hover:border-gray-600'
                   }`}
                   onClick={(e) => {
@@ -158,7 +158,7 @@ export const Learn: React.FC = () => {
           {/* Hardware I/O */}
           <div>
             <h5 className="font-bold text-white mb-3 flex items-center gap-2">
-              <BookOpen size={16} className="text-brand-500" />
+              <BookOpen size={16} className="text-gray-500" />
               Hardware I/O
             </h5>
 
@@ -168,7 +168,7 @@ export const Learn: React.FC = () => {
                   to="/learn/digital-io"
                   className={`block pl-4 py-1 text-sm border-l-2 transition-colors ${
                     pageSlug === 'digital-io'
-                      ? 'border-brand-500 text-brand-400'
+                      ? 'border-gray-500 text-gray-400'
                       : 'border-transparent text-gray-400 hover:text-white hover:border-gray-600'
                   }`}
                   onClick={(e) => {
@@ -187,7 +187,7 @@ export const Learn: React.FC = () => {
                   to="/learn/analog"
                   className={`block pl-4 py-1 text-sm border-l-2 transition-colors ${
                     pageSlug === 'analog'
-                      ? 'border-brand-500 text-brand-400'
+                      ? 'border-gray-500 text-gray-400'
                       : 'border-transparent text-gray-400 hover:text-white hover:border-gray-600'
                   }`}
                   onClick={(e) => {
@@ -206,7 +206,7 @@ export const Learn: React.FC = () => {
                   to="/learn/pwm"
                   className={`block pl-4 py-1 text-sm border-l-2 transition-colors ${
                     pageSlug === 'pwm'
-                      ? 'border-brand-500 text-brand-400'
+                      ? 'border-gray-500 text-gray-400'
                       : 'border-transparent text-gray-400 hover:text-white hover:border-gray-600'
                   }`}
                   onClick={(e) => {
@@ -225,7 +225,7 @@ export const Learn: React.FC = () => {
           {/* Advanced Control */}
           <div>
             <h5 className="font-bold text-white mb-3 flex items-center gap-2">
-              <BookOpen size={16} className="text-brand-500" />
+              <BookOpen size={16} className="text-gray-500" />
               Advanced Control
             </h5>
 
@@ -235,7 +235,7 @@ export const Learn: React.FC = () => {
                   to="/learn/interrupts"
                   className={`block pl-4 py-1 text-sm border-l-2 transition-colors ${
                     pageSlug === 'interrupts'
-                      ? 'border-brand-500 text-brand-400'
+                      ? 'border-gray-500 text-gray-400'
                       : 'border-transparent text-gray-400 hover:text-white hover:border-gray-600'
                   }`}
                   onClick={(e) => {
@@ -253,7 +253,7 @@ export const Learn: React.FC = () => {
                   to="/learn/ticker"
                   className={`block pl-4 py-1 text-sm border-l-2 transition-colors ${
                     pageSlug === 'ticker'
-                      ? 'border-brand-500 text-brand-400'
+                      ? 'border-gray-500 text-gray-400'
                       : 'border-transparent text-gray-400 hover:text-white hover:border-gray-600'
                   }`}
                   onClick={(e) => {
@@ -271,7 +271,7 @@ export const Learn: React.FC = () => {
           {/* Communication */}
           <div>
             <h5 className="font-bold text-white mb-3 flex items-center gap-2">
-              <BookOpen size={16} className="text-brand-500" />
+              <BookOpen size={16} className="text-gray-500" />
               Communication
             </h5>
 
@@ -281,7 +281,7 @@ export const Learn: React.FC = () => {
                   to="/learn/comms"
                   className={`block pl-4 py-1 text-sm border-l-2 transition-colors ${
                     pageSlug === 'comms'
-                      ? 'border-brand-500 text-brand-400'
+                      ? 'border-gray-500 text-gray-400'
                       : 'border-transparent text-gray-400 hover:text-white hover:border-gray-600'
                   }`}
                   onClick={(e) => {
@@ -319,7 +319,7 @@ export const Learn: React.FC = () => {
                   className="scroll-mt-24"
                 >
                   <div className="flex items-center gap-2 mb-6">
-                    <span className="text-brand-500 text-sm font-mono uppercase tracking-wider">
+                    <span className="text-gray-500 text-sm font-mono uppercase tracking-wider">
                       {doc.category}
                     </span>
 
@@ -361,7 +361,7 @@ export const Learn: React.FC = () => {
                   onClick={(e) => {
                     handleSubMenu(e);
                   }}
-                  className="px-5 py-3 rounded-lg bg-brand-600 hover:bg-brand-500 text-white transition"
+                  className="px-5 py-3 rounded-lg bg-gray-600 hover:bg-gray-500 text-white transition"
                 >
                   Next →
                 </Link>

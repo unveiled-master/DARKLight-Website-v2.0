@@ -22,46 +22,46 @@ const BOARD_TIERS: Record<number, BoardTierMeta> = {
   0: {
     shortName: 'Uhuru',
     tierBadge: 'Entry Tier • Learn & Prototype',
-    accentClass: 'text-brand-400',
-    badgeBg: 'bg-brand-500/10',
-    badgeBorder: 'border-brand-500/30',
-    glowGradient: 'from-brand-500/20 via-brand-600/5 to-transparent',
+    accentClass: 'text-gray-400',
+    badgeBg: 'bg-gray-500/10',
+    badgeBorder: 'border-gray-500/30',
+    glowGradient: 'from-gray-500/20 via-gray-600/5 to-transparent',
     highlightTag: 'Ideal for Education & Starters',
   },
   1: {
     shortName: 'Katana',
     tierBadge: 'Mid-Tier • Advanced Prototyping',
-    accentClass: 'text-cyan-400',
-    badgeBg: 'bg-cyan-500/10',
-    badgeBorder: 'border-cyan-500/30',
-    glowGradient: 'from-cyan-500/20 via-cyan-600/5 to-transparent',
+    accentClass: 'text-gray-400',
+    badgeBg: 'bg-gray-500/10',
+    badgeBorder: 'border-gray-500/30',
+    glowGradient: 'from-gray-500/20 via-gray-600/5 to-transparent',
     highlightTag: 'High-Density Peripherals',
   },
   2: {
     shortName: 'Bravo',
     tierBadge: 'Flagship • High Performance',
-    accentClass: 'text-purple-400',
-    badgeBg: 'bg-purple-500/10',
-    badgeBorder: 'border-purple-500/30',
-    glowGradient: 'from-purple-500/20 via-purple-600/5 to-transparent',
+    accentClass: 'text-gray-400',
+    badgeBg: 'bg-gray-500/10',
+    badgeBorder: 'border-gray-500/30',
+    glowGradient: 'from-gray-500/20 via-gray-600/5 to-transparent',
     highlightTag: 'Mission-Critical Reliability',
   },
   3: {
     shortName: 'Uhuru Connect',
     tierBadge: 'Connected • Wireless IoT Entry',
-    accentClass: 'text-amber-400',
-    badgeBg: 'bg-amber-500/10',
-    badgeBorder: 'border-amber-500/30',
-    glowGradient: 'from-amber-500/20 via-amber-600/5 to-transparent',
+    accentClass: 'text-gray-400',
+    badgeBg: 'bg-gray-500/10',
+    badgeBorder: 'border-gray-500/30',
+    glowGradient: 'from-gray-500/20 via-gray-600/5 to-transparent',
     highlightTag: 'WiFi 6 & BLE 5.0 Combo',
   },
   4: {
     shortName: 'Katana Connect',
     tierBadge: 'Connected • Wireless IoT Mid-Tier',
-    accentClass: 'text-emerald-400',
-    badgeBg: 'bg-emerald-500/10',
-    badgeBorder: 'border-emerald-500/30',
-    glowGradient: 'from-emerald-500/20 via-emerald-600/5 to-transparent',
+    accentClass: 'text-gray-400',
+    badgeBg: 'bg-gray-500/10',
+    badgeBorder: 'border-gray-500/30',
+    glowGradient: 'from-gray-500/20 via-gray-600/5 to-transparent',
     highlightTag: 'Industrial Cloud Ready',
   },
 };
@@ -381,8 +381,8 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
       tabIndex={0}
     >
       {/* Background Accent Gradients */}
-      <div className="absolute top-1/4 left-1/3 w-[600px] h-[600px] bg-brand-500/10 rounded-full blur-[140px] pointer-events-none -z-10" />
-      <div className="absolute bottom-10 right-1/4 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[130px] pointer-events-none -z-10" />
+      <div className="absolute top-1/4 left-1/3 w-[600px] h-[600px] bg-gray-500/10 rounded-full blur-[140px] pointer-events-none -z-10" />
+      <div className="absolute bottom-10 right-1/4 w-[500px] h-[500px] bg-gray-500/10 rounded-full blur-[130px] pointer-events-none -z-10" />
 
       {/* Screen Reader Live Region for Slide Announcements */}
       <div className="sr-only" aria-live="polite" aria-atomic="true">
@@ -393,8 +393,8 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
           <div className="min-w-0">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand-500/30 bg-brand-500/10 px-3.5 py-1 text-xs font-semibold text-brand-300 mb-3 tracking-wide uppercase">
-              <Cpu size={14} className="text-brand-400" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-gray-500/30 bg-gray-500/10 px-3.5 py-1 text-xs font-semibold text-gray-300 mb-3 tracking-wide uppercase">
+              <Cpu size={14} className="text-gray-400" aria-hidden="true" />
               <span>Hardware Lineup</span>
             </div>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight text-balance">
@@ -420,14 +420,14 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => scroll(idx, 'tab')}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-[transform,background-color,border-color,color,box-shadow] duration-300 whitespace-nowrap flex items-center gap-2 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
+                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-[transform,background-color,border-color,color,box-shadow] duration-300 whitespace-nowrap flex items-center gap-2 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 ${
                   isActive
-                    ? 'bg-gray-900 text-white border-brand-500/60 shadow-lg shadow-brand-500/10 ring-1 ring-brand-500/40'
+                    ? 'bg-gray-900 text-white border-gray-500/60 shadow-lg shadow-gray-500/10 ring-1 ring-gray-500/40'
                     : 'bg-gray-900/60 text-gray-400 border-gray-800/80 hover:bg-gray-800 hover:text-gray-200'
                 }`}>
                 <span
                   className={`w-2 h-2 rounded-full transition-transform duration-300 ${
-                    isActive ? 'bg-brand-400 scale-125 animate-pulse' : 'bg-gray-600'
+                    isActive ? 'bg-gray-400 scale-125 animate-pulse' : 'bg-gray-600'
                   }`}
                   aria-hidden="true"
                 />
@@ -479,7 +479,7 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
                       </div>
 
                       {/* Board Title */}
-                      <h3 className="text-lg sm:text-xl lg:text-2xl font-extrabold text-white mb-1.5 tracking-tight group-hover:text-brand-300 transition-colors duration-200">
+                      <h3 className="text-lg sm:text-xl lg:text-2xl font-extrabold text-white mb-1.5 tracking-tight group-hover:text-gray-300 transition-colors duration-200">
                         {board.title}
                       </h3>
 
@@ -491,7 +491,7 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
                       {/* Specifications Grid */}
                       <div className={`mb-3.5 ${styles.specs}`}>
                         <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-500 mb-1.5 flex items-center gap-1">
-                          <Layers size={10} className="text-brand-400" aria-hidden="true" />
+                          <Layers size={10} className="text-gray-400" aria-hidden="true" />
                           Key Hardware Architecture
                         </p>
                         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
@@ -504,8 +504,8 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
                                   : ''
                               }`}
                             >
-                              <div className="w-3 h-3 rounded-full bg-brand-500/20 border border-brand-500/50 flex items-center justify-center shrink-0">
-                                <Check size={8} className="text-brand-400" aria-hidden="true" />
+                              <div className="w-3 h-3 rounded-full bg-gray-500/20 border border-gray-500/50 flex items-center justify-center shrink-0">
+                                <Check size={8} className="text-gray-400" aria-hidden="true" />
                               </div>
                               <span className="font-medium leading-snug">{spec}</span>
                             </li>
@@ -518,7 +518,7 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
                     <div className="flex flex-wrap items-center gap-2 pt-2.5 border-t border-gray-800/80">
                       <button
                         onClick={() => onOpenPinout(boardIndex)}
-                        className="px-3 py-1.5 bg-brand-600 hover:bg-brand-500 text-white rounded-lg font-semibold text-[11px] sm:text-xs transition-[transform,background-color,box-shadow] duration-200 flex items-center justify-center gap-1 group/btn shadow-lg shadow-brand-600/20 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                        className="px-3 py-1.5 bg-gray-600 hover:bg-gray-500 text-white rounded-lg font-semibold text-[11px] sm:text-xs transition-[transform,background-color,box-shadow] duration-200 flex items-center justify-center gap-1 group/btn shadow-lg shadow-gray-600/20 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-500"
                       >
                         <Cpu size={13} aria-hidden="true" />
                         <span>View Technical Pinout</span>
@@ -527,13 +527,13 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
 
                       {/* <Link
                         to="/learn"
-                        className="px-3 py-1.5 bg-gray-800/80 hover:bg-gray-800 text-gray-200 hover:text-white border border-gray-700/80 rounded-lg font-semibold text-[11px] sm:text-xs transition-[transform,background-color,color] duration-200 flex items-center gap-1 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                        className="px-3 py-1.5 bg-gray-800/80 hover:bg-gray-800 text-gray-200 hover:text-white border border-gray-700/80 rounded-lg font-semibold text-[11px] sm:text-xs transition-[transform,background-color,color] duration-200 flex items-center gap-1 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-500"
                       >
                         <ExternalLink size={11} aria-hidden="true" className="text-gray-400" />
                       </Link> */}
 
                       <div className="hidden sm:flex items-center gap-1 text-[10px] text-gray-500 ml-auto font-mono">
-                        <ShieldCheck size={11} aria-hidden="true" className="text-brand-400" />
+                        <ShieldCheck size={11} aria-hidden="true" className="text-gray-400" />
                         <span>3.3V Logic Safe</span>
                       </div>
                     </div>
@@ -558,7 +558,7 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
                           <Radio size={9} aria-hidden="true" className={meta.accentClass} />
                           <span>DarkLight Silicon v1.2</span>
                         </div>
-                        <div className="px-1.5 py-0.5 rounded bg-brand-500/20 backdrop-blur-md border border-brand-500/40 text-[9px] font-bold text-brand-300 font-mono shadow-lg">
+                        <div className="px-1.5 py-0.5 rounded bg-gray-500/20 backdrop-blur-md border border-gray-500/40 text-[9px] font-bold text-gray-300 font-mono shadow-lg">
                           48-PIN
                         </div>
                       </div>
@@ -589,7 +589,7 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
         <div className="flex items-center gap-3 w-full sm:max-w-sm">
           <div className="flex-1 h-1.5 bg-gray-900 rounded-full overflow-hidden border border-gray-800/80 relative">
             <div
-              className="h-full bg-gradient-to-r from-brand-500 to-cyan-400 rounded-full transition-[width] duration-500"
+              className="h-full bg-gradient-to-r from-gray-500 to-gray-400 rounded-full transition-[width] duration-500"
               style={{
                 width: `${((activeBoard) / BOARDS.length) * 100}%`,
               }}
@@ -599,9 +599,9 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
           <span className="text-[11px] font-mono text-gray-500 tabular-nums shrink-0 flex items-center gap-1">
             {isAutoPlaying ? (
               isPaused ? (
-                <span className="text-amber-400/90 font-medium">Paused</span>
+                <span className="text-gray-400/90 font-medium">Paused</span>
               ) : (
-                <span className="text-brand-400/90 font-medium">Auto-scroll</span>
+                <span className="text-gray-400/90 font-medium">Auto-scroll</span>
               )
             ) : (
               <span>Manual</span>
@@ -616,9 +616,9 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
               key={dotIdx}
               onClick={() => scroll(dotIdx)}
               aria-label={`Go to slide ${dotIdx + 1}`}
-              className={`h-2 rounded-full transition-[width,background-color] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
+              className={`h-2 rounded-full transition-[width,background-color] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 ${
                 dotIdx === currentIndex
-                  ? 'w-8 bg-brand-500 shadow-md shadow-brand-500/30'
+                  ? 'w-8 bg-gray-500 shadow-md shadow-gray-500/30'
                   : 'w-2 bg-gray-800 hover:bg-gray-700'
               }`}
             />
@@ -629,7 +629,7 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
       {/* Controls: Counter, Play/Pause Toggle & Prev/Next Buttons */}
       <div className={`container mx-auto px-4 mt-4 flex items-center justify-center gap-3 ${styles.actions}`}>
         {/* Slide Index Counter */}
-        <Link className={`px-3.5 py-2 rounded-xl bg-gray-900 border border-gray-800 text-gray-400 font-mono text-xs sm:text-sm font-medium tracking-wider tabular-nums flex items-center gap-1.5 ${styles.exploreAction}`} to='/learn' style={{color: '#3ce9e0'}}>
+        <Link className={`px-3.5 py-2 rounded-xl bg-gray-900 border border-gray-800 text-gray-300 font-mono text-xs sm:text-sm font-medium tracking-wider tabular-nums flex items-center gap-1.5 ${styles.exploreAction}`} to='/learn'>
           Explore
         </Link>
         <div className={styles.navAction}>
@@ -640,7 +640,7 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
             {isAutoPlaying && (
               <span 
                 className={`w-1.5 h-1.5 rounded-full ml-1 transition-[background-color] duration-300 ${
-                  isPaused ? 'bg-amber-400' : 'bg-brand-400 animate-pulse'
+                  isPaused ? 'bg-gray-400' : 'bg-gray-400 animate-pulse'
                 }`} 
                 title={isPaused ? 'Auto-scroll paused' : 'Auto-scroll running'}
                 aria-hidden="true"
@@ -653,13 +653,13 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
             onClick={toggleAutoPlay}
             aria-label={isAutoPlaying ? 'Pause carousel auto-scroll' : 'Resume carousel auto-scroll'}
             aria-pressed={isAutoPlaying}
-            className="w-10 h-10 rounded-xl bg-gray-900 border border-gray-800 text-gray-300 hover:text-white hover:bg-gray-800 hover:border-gray-700 active:scale-95 transition-[transform,opacity,background-color,border-color] duration-200 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 shadow-lg"
+            className="w-10 h-10 rounded-xl bg-gray-900 border border-gray-800 text-gray-300 hover:text-white hover:bg-gray-800 hover:border-gray-700 active:scale-95 transition-[transform,opacity,background-color,border-color] duration-200 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 shadow-lg"
           >
             {isAutoPlaying ? (
               <Pause 
                 size={16} 
                 aria-hidden="true" 
-                className={isPaused ? 'text-amber-400' : 'text-brand-400'} 
+                className="text-gray-400"
               />
             ) : (
               <Play 
@@ -675,14 +675,14 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
             <button
               onClick={handlePrev}
               aria-label="Previous board"
-              className="w-10 h-10 rounded-xl bg-gray-900 border border-gray-800 text-gray-300 hover:text-white hover:bg-gray-800 hover:border-gray-700 active:scale-95 transition-[transform,opacity,background-color,border-color] duration-200 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 shadow-lg"
+              className="w-10 h-10 rounded-xl bg-gray-900 border border-gray-800 text-gray-300 hover:text-white hover:bg-gray-800 hover:border-gray-700 active:scale-95 transition-[transform,opacity,background-color,border-color] duration-200 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 shadow-lg"
             >
               <ChevronLeft size={20} aria-hidden="true" />
             </button>
             <button
               onClick={handleNext}
               aria-label="Next board"
-              className="w-10 h-10 rounded-xl bg-gray-900 border border-gray-800 text-gray-300 hover:text-white hover:bg-gray-800 hover:border-gray-700 active:scale-95 transition-[transform,opacity,background-color,border-color] duration-200 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 shadow-lg"
+              className="w-10 h-10 rounded-xl bg-gray-900 border border-gray-800 text-gray-300 hover:text-white hover:bg-gray-800 hover:border-gray-700 active:scale-95 transition-[transform,opacity,background-color,border-color] duration-200 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 shadow-lg"
             >
               <ChevronRight size={20} aria-hidden="true" />
             </button>

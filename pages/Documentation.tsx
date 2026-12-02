@@ -29,7 +29,7 @@ export const Documentation: React.FC = () => {
           {categories.map(category => (
             <div key={category}>
               <h5 className="font-bold text-white mb-3 flex items-center gap-2">
-                <BookOpen size={16} className="text-brand-500" />
+                <BookOpen size={16} className="text-gray-500" />
                 {category}
               </h5>
               <ul className="space-y-1 border-l border-gray-800 ml-2">
@@ -39,7 +39,7 @@ export const Documentation: React.FC = () => {
                       href={`#${doc.id}`}
                       className={`block pl-4 py-1 text-sm border-l-2 transition-colors ${
                         hash === `#${doc.id}` 
-                        ? 'border-brand-500 text-brand-400' 
+                        ? 'border-gray-500 text-gray-400'
                         : 'border-transparent text-gray-400 hover:text-white hover:border-gray-600'
                       }`}
                     >
@@ -65,7 +65,7 @@ export const Documentation: React.FC = () => {
             {DOC_DATA.map((doc) => (
               <section key={doc.id} id={doc.id} className="scroll-mt-24">
                 <div className="flex items-center gap-2 mb-6">
-                  <span className="text-brand-500 text-sm font-mono uppercase tracking-wider">{doc.category}</span>
+                  <span className="text-gray-500 text-sm font-mono uppercase tracking-wider">{doc.category}</span>
                   <ChevronRight size={14} className="text-gray-600" />
                 </div>
                 <h2 className="text-3xl font-bold text-white mb-6">{doc.title}</h2>

@@ -23,7 +23,7 @@ export const Community: React.FC = () => {
 
         <section className="mb-16">
           <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
-            <Download className="text-brand-500" /> Downloads
+            <Download className="text-gray-500" /> Downloads
           </h2>
           <div className="bg-gray-900 border border-gray-800 rounded-xl p-6 md:p-8">
             <div className="flex flex-col md:flex-row justify-between items-center gap-6">
@@ -39,7 +39,7 @@ export const Community: React.FC = () => {
                 href="https://www.DarkLightRT.com"
                 target="_blank"
                 rel="noreferrer"
-                className="bg-brand-600 hover:bg-brand-500 text-white px-6 py-3 rounded-lg font-semibold flex items-center gap-2 transition-colors shadow-lg shadow-brand-900/20"
+                className="bg-gray-600 hover:bg-gray-500 text-white px-6 py-3 rounded-lg font-semibold flex items-center gap-2 transition-colors shadow-lg shadow-gray-900/20"
               >
                 Download Core <ExternalLink size={18} />
               </a>
@@ -48,9 +48,9 @@ export const Community: React.FC = () => {
             <div className="grid md:grid-cols-2 gap-4">
               <button
                 onClick={(e) => handleDownload(e, "USB Drivers")}
-                className="flex items-start gap-4 p-4 bg-gray-800/30 hover:bg-gray-800 rounded-lg border border-transparent hover:border-brand-500/30 transition-all text-left group"
+                className="flex items-start gap-4 p-4 bg-gray-800/30 hover:bg-gray-800 rounded-lg border border-transparent hover:border-gray-500/30 transition-all text-left group"
               >
-                <div className="p-2 bg-gray-800 rounded-lg text-gray-400 group-hover:text-brand-400 transition-colors">
+                <div className="p-2 bg-gray-800 rounded-lg text-gray-400 group-hover:text-gray-400 transition-colors">
                   <Monitor size={20} />
                 </div>
                 <div>
@@ -60,9 +60,9 @@ export const Community: React.FC = () => {
               </button>
               <button
                 onClick={(e) => handleDownload(e, "VS Code Extension")}
-                className="flex items-start gap-4 p-4 bg-gray-800/30 hover:bg-gray-800 rounded-lg border border-transparent hover:border-brand-500/30 transition-all text-left group"
+                className="flex items-start gap-4 p-4 bg-gray-800/30 hover:bg-gray-800 rounded-lg border border-transparent hover:border-gray-500/30 transition-all text-left group"
               >
-                <div className="p-2 bg-gray-800 rounded-lg text-gray-400 group-hover:text-brand-400 transition-colors">
+                <div className="p-2 bg-gray-800 rounded-lg text-gray-400 group-hover:text-gray-400 transition-colors">
                   <FileCode size={20} />
                 </div>
                 <div>
@@ -77,11 +77,11 @@ export const Community: React.FC = () => {
         {/* Tutorials Section */}
         <section className="mb-16">
           <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
-            <Code className="text-brand-500" /> Example Projects
+            <Code className="text-gray-500" /> Example Projects
           </h2>
           <div className="grid md:grid-cols-2 gap-8">
             {/* Project 1 */}
-            <div className="group cursor-pointer bg-gray-900 rounded-xl overflow-hidden border border-gray-800 hover:border-brand-500/50 transition-all">
+            <div className="group cursor-pointer bg-gray-900 rounded-xl overflow-hidden border border-gray-800 hover:border-gray-500/50 transition-all">
               <div className="overflow-hidden h-48 relative">
                 <img
                   src={neopixelProjectImg}
@@ -90,11 +90,11 @@ export const Community: React.FC = () => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent opacity-60"></div>
                 <div className="absolute bottom-4 left-4">
-                  <span className="bg-blue-600/90 backdrop-blur-sm text-xs text-white px-2 py-1 rounded font-medium">Intermediate</span>
+                  <span className="bg-gray-600/90 backdrop-blur-sm text-xs text-white px-2 py-1 rounded font-medium">Intermediate</span>
                 </div>
               </div>
               <div className="p-6">
-                <h3 className="text-xl font-bold text-white group-hover:text-brand-400 transition-colors mb-2">Bluetooth Controlled NeoPixel Stick</h3>
+                <h3 className="text-xl font-bold text-white group-hover:text-gray-400 transition-colors mb-2">Bluetooth Controlled NeoPixel Stick</h3>
                 <p className="text-gray-400 text-sm line-clamp-2">
                   Learn how to interface with a BLE module via UART and control an addressable LED strip using high-speed digital output.
                 </p>
@@ -102,7 +102,7 @@ export const Community: React.FC = () => {
             </div>
 
             {/* Project 2 */}
-            <div className="group cursor-pointer bg-gray-900 rounded-xl overflow-hidden border border-gray-800 hover:border-brand-500/50 transition-all">
+            <div className="group cursor-pointer bg-gray-900 rounded-xl overflow-hidden border border-gray-800 hover:border-gray-500/50 transition-all">
               <div className="overflow-hidden h-48 relative">
                 <img
                   src={tickerProjectImg}
@@ -111,11 +111,11 @@ export const Community: React.FC = () => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent opacity-60"></div>
                 <div className="absolute bottom-4 left-4">
-                  <span className="bg-green-600/90 backdrop-blur-sm text-xs text-white px-2 py-1 rounded font-medium">Beginner</span>
+                  <span className="bg-gray-600/90 backdrop-blur-sm text-xs text-white px-2 py-1 rounded font-medium">Beginner</span>
                 </div>
               </div>
               <div className="p-6">
-                <h3 className="text-xl font-bold text-white group-hover:text-brand-400 transition-colors mb-2">Ticker Example 2: Multi-rate Scheduling</h3>
+                <h3 className="text-xl font-bold text-white group-hover:text-gray-400 transition-colors mb-2">Ticker Example 2: Multi-rate Scheduling</h3>
                 <p className="text-gray-400 text-sm line-clamp-2">
                   A deep dive into the Ticker class. Create a system with 3 different tasks running at 10Hz, 50Hz, and 1Hz without blocking.
                 </p>
@@ -127,7 +127,7 @@ export const Community: React.FC = () => {
         {/* Explainer Video Section */}
         <section className="mb-16">
           <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
-            <Play className="text-brand-500" /> What is DarkLight?
+            <Play className="text-gray-500" /> What is DarkLight?
           </h2>
           <div className="relative aspect-video rounded-xl overflow-hidden bg-gray-900 border border-gray-800 shadow-2xl group">
             {isPlaying ? (
@@ -148,7 +148,7 @@ export const Community: React.FC = () => {
                 />
 
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-20 h-20 bg-brand-600/90 hover:bg-brand-500 rounded-full flex items-center justify-center text-white transition-all transform group-hover:scale-110 shadow-lg backdrop-blur-sm border border-brand-400/20">
+                  <div className="w-20 h-20 bg-gray-600/90 hover:bg-gray-500 rounded-full flex items-center justify-center text-white transition-all transform group-hover:scale-110 shadow-lg backdrop-blur-sm border border-gray-400/20">
                     <Play size={32} fill="currentColor" className="ml-1" />
                   </div>
                 </div>
@@ -167,12 +167,12 @@ export const Community: React.FC = () => {
         {/* Video Tutorial Placeholder */}
         <section>
           <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
-            <Video className="text-brand-500" /> Video Guides
+            <Video className="text-gray-500" /> Video Guides
           </h2>
           <div className="bg-gray-900 border border-gray-800 rounded-xl p-12 text-center relative overflow-hidden group">
             <div className="absolute inset-0 bg-gradient-to-br from-gray-800/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
             <div className="relative z-10">
-              <div className="w-16 h-16 bg-gray-800 rounded-full flex items-center justify-center mx-auto mb-6 text-brand-400 group-hover:scale-110 transition-transform">
+              <div className="w-16 h-16 bg-gray-800 rounded-full flex items-center justify-center mx-auto mb-6 text-gray-400 group-hover:scale-110 transition-transform">
                 <Video size={32} />
               </div>
               <h3 className="text-xl font-bold text-white mb-2">Visual Learner?</h3>
@@ -183,7 +183,7 @@ export const Community: React.FC = () => {
                 href="https://www.youtube.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block bg-gray-800 hover:bg-gray-700 text-white px-8 py-3 rounded-full border border-gray-700 hover:border-brand-500/50 transition-all font-semibold"
+                className="inline-block bg-gray-800 hover:bg-gray-700 text-white px-8 py-3 rounded-full border border-gray-700 hover:border-gray-500/50 transition-all font-semibold"
               >
                 Visit Channel
               </a>
