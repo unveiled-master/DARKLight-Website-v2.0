@@ -82,7 +82,7 @@ interface BoardShowcaseCarouselProps {
 
 export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
   onOpenPinout,
-  activeBoard = 2,
+  activeBoard = 0,
   onBoardChange
 }) => {
   const scrollerRef = useRef<HTMLDivElement>(null);
@@ -108,15 +108,16 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
 
   // DEBUGGING
   useEffect(() => {
-    alert(activeBoard);
+    console.log(activeBoard);
+    console.log(CAROUSEL_SLIDES)
   }, [])
 
   //R: Effect to immediately start the carousel at the prefered first slide
   useEffect(() => {
-    const startingBoard = document.getElementById(String(activeBoard))
-    trackRef.current?.scrollBy({
-      left: startingBoard?.clientWidth
-    })
+    const track = trackRef.current;
+    if (!track) return;
+    const startingBoard = document.getElementById(String(activeBoard+2)) as HTMLElement;
+    track.scrollLeft = startingBoard.offsetLeft;
     return;
   }, [])
 
