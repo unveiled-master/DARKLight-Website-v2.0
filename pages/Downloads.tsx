@@ -297,7 +297,7 @@ const getBoardDownloads = (boardTitle: string, shortName: string, hasWireless?: 
 ];
 
 export const Downloads: React.FC = () => {
-  const [title, setTItle] = useState<string>('Software Tools & Host Drivers');
+  const [title, setTItle] = useState<string>('');
   const [downloadItems, setDownLoadItems] = useState<DownloadItem[]>(SOFTWARE_TOOLS);
   const [selectedBoardIdx, setSelectedBoardIdx] = useState<number>(0);
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('all');
@@ -514,7 +514,7 @@ export const Downloads: React.FC = () => {
                         renderItems(SOFTWARE_TOOLS, 'Software Tools & Host Drivers');
                         scrollToSection('software-tools');
                       }}
-                      className="w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800/70 flex items-center justify-between group transition-colors"
+                      className={` ${title === 'Software Tools & Host Drivers' ? styles.active : ''} w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800/70 flex items-center justify-between group transition-colors`}
                     >
                       <span className="flex items-center gap-2.5">
                         <Wrench size={15} className="text-brand-400" />
@@ -532,7 +532,7 @@ export const Downloads: React.FC = () => {
                         renderItems([], 'Documentation');
                         scrollToSection('board-hub')
                       }}
-                      className="w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800/70 flex items-center justify-between group transition-colors"
+                      className={`${title === 'Documentation' ? styles.active : ''} w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800/70 flex items-center justify-between group transition-colors`}
                     >
                       <span className="flex items-center gap-2.5">
                         <Cpu size={15} className="text-cyan-400" />
@@ -550,7 +550,7 @@ export const Downloads: React.FC = () => {
                         renderItems(LIBRARIES, 'Extended Libraries');
                         scrollToSection('libraries');
                       }}
-                      className="w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800/70 flex items-center justify-between group transition-colors"
+                      className={`${title === 'Extended Libraries' ? styles.active : ''} w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800/70 flex items-center justify-between group transition-colors`}
                     >
                       <span className="flex items-center gap-2.5">
                         <Library size={15} className="text-purple-400" />
@@ -599,6 +599,10 @@ export const Downloads: React.FC = () => {
             )}
 
             {
+              title === ''
+              ?
+              ''
+              :
               title === 'Documentation' 
               ?
               <section id="board-hub" className="scroll-mt-24">

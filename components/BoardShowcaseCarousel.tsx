@@ -629,9 +629,11 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
       {/* Controls: Counter, Play/Pause Toggle & Prev/Next Buttons */}
       <div className={`container mx-auto px-4 mt-4 flex items-center justify-center gap-3 ${styles.actions}`}>
         {/* Slide Index Counter */}
-        <Link className={`px-3.5 py-2 rounded-xl bg-gray-900 border border-gray-800 text-gray-400 font-mono text-xs sm:text-sm font-medium tracking-wider tabular-nums flex items-center gap-1.5 ${styles.exploreAction}`} to='/learn' style={{color: '#3ce9e0'}}>
-          Explore
-        </Link>
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <Link to="/learn" className="w-full sm:w-auto px-8 py-2 bg-brand-600 hover:bg-brand-500 text-white rounded-lg font-semibold transition-all flex items-center justify-center gap-2">
+            Start Learning <ArrowRight size={18} />
+          </Link>
+        </div>
         <div className={styles.navAction}>
           <div className="px-3.5 py-2 rounded-xl bg-gray-900 border border-gray-800 text-gray-400 font-mono text-xs sm:text-sm font-medium tracking-wider tabular-nums flex items-center gap-1.5">
             <span className="text-white font-bold">{String(activeBoard + 1).padStart(2, '0')}</span>

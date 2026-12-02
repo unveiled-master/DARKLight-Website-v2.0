@@ -8,6 +8,10 @@
   scrollbar-color: #374151 #111827;
 }
 
+.active{
+  background-color: #1c212c59;
+}
+
 .table {
   width: 100%;
   min-width: 38rem;
