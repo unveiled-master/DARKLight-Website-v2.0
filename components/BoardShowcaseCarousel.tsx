@@ -106,6 +106,11 @@ export const BoardShowcaseCarousel: React.FC<BoardShowcaseCarouselProps> = ({
   const isJumping = useRef(false);
   const trackRef = useRef<HTMLDivElement>(null);
 
+  // DEBUGGING
+  useEffect(() => {
+    alert(activeBoard);
+  }, [])
+
   //R: Effect to immediately start the carousel at the prefered first slide
   useEffect(() => {
     const startingBoard = document.getElementById(String(activeBoard))
