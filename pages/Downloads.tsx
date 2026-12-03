@@ -297,7 +297,7 @@ const getBoardDownloads = (boardTitle: string, shortName: string, hasWireless?: 
 ];
 
 export const Downloads: React.FC = () => {
-  const [title, setTItle] = useState<string>('');
+  const [title, setTItle] = useState<string>('Software Tools & Host Drivers');
   const [downloadItems, setDownLoadItems] = useState<DownloadItem[]>(SOFTWARE_TOOLS);
   const [selectedBoardIdx, setSelectedBoardIdx] = useState<number>(0);
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('all');
