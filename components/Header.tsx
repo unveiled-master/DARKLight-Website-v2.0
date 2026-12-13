@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Search as SearchIcon, Cpu, Menu, X, Wrench } from 'lucide-react';
+import { Search as SearchIcon, Cpu, Menu, X } from 'lucide-react';
 
 interface HeaderProps {
   onOpenSearch: () => void;
@@ -40,6 +40,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch, mobileMenuOpen, se
           {/* <Link to="/tools" className={isActive('/tools')}>Tools</Link> */}
           <Link to="/downloads" className={isActive('/downloads')}>Downloads</Link>
           <Link to="/community" className={isActive('/community')}>Community</Link>
+          <Link to="/ai" className={isActive('/ai')}>Darklight Ai</Link>
         </nav>
 
         <div className="flex items-center space-x-4">
@@ -70,6 +71,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch, mobileMenuOpen, se
             {/* <Link to="/tools" onClick={() => setMobileMenuOpen(false)} className="text-gray-300 block">Tools</Link> */}
             <Link to="/downloads" onClick={() => setMobileMenuOpen(false)} className="text-gray-300 block">Downloads</Link>
             <Link to="/community" onClick={() => setMobileMenuOpen(false)} className="text-gray-300 block">Community</Link>
+            <Link to="/ai" onClick={() => setMobileMenuOpen(false)} className="text-gray-300 block">Darklight Ai</Link>
           </nav>
         </div>
       )}
