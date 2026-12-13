@@ -63,7 +63,9 @@ export const AIChat: React.FC = () => {
       topK: 2,
     };
     try {
-      const response = await fetch('http://localhost:3000/api/rag/query', {
+      const queryUrl = import.meta.env.VITE_RAG_QUERY_URL;
+      if (!queryUrl) throw new Error('Missing VITE_RAG_QUERY_URL in the environment.');
+      const response = await fetch(queryUrl, {
         method: 'post',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
