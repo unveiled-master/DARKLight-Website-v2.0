@@ -197,7 +197,7 @@ export const AIChat: React.FC = () => {
         }}
         className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-8"
       >
-        {messages.length === 0 ? (
+        {messages.length === 0 && !pendingQuery ? (
           <div className="mx-auto flex min-h-full max-w-3xl flex-col items-center justify-center pb-16 text-center">
             <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-gray-800 bg-gray-900 text-brand-400 shadow-lg shadow-black/20">
               <Sparkles size={29} strokeWidth={1.5} />
