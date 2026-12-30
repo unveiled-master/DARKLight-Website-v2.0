@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUp, Bot, Check, Copy, Sparkles } from 'lucide-react';
+import { ArrowUp, Bot, Check, Copy, LoaderCircle, Sparkles } from 'lucide-react';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeHighlight from 'rehype-highlight';
@@ -43,12 +43,15 @@ export const AIChat: React.FC = () => {
   const [draft, setDraft] = useState('');
   const [error, setError] = useState('');
   const [isSending, setIsSending] = useState(false);
+  const [pendingQuery, setPendingQuery] = useState<string | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [visibleAnswers, setVisibleAnswers] = useState<Record<string, string>>({});
   const [streamingMessageId, setStreamingMessageId] = useState<string | null>(null);
   const [hasLoadedChat, setHasLoadedChat] = useState(false);
   const [copiedMessageId, setCopiedMessageId] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const messagesContainerRef = useRef<HTMLElement>(null);
+  const shouldAutoScrollRef = useRef(true);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
@@ -107,8 +110,10 @@ export const AIChat: React.FC = () => {
   }, [streamingMessageId, messages]);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: streamingMessageId ? 'auto' : 'smooth' });
-  }, [messages, visibleAnswers, streamingMessageId]);
+    const container = messagesContainerRef.current;
+    if (!container || !shouldAutoScrollRef.current) return;
+    container.scrollTo({ top: container.scrollHeight, behavior: 'auto' });
+  }, [messages, visibleAnswers, pendingQuery]);
 
   const handleSubmit = async () => {
     const query = draft.trim();
@@ -120,6 +125,8 @@ export const AIChat: React.FC = () => {
 
     setError('');
     setDraft('');
+    setPendingQuery(query);
+    shouldAutoScrollRef.current = true;
     setIsSending(true);
 
     try {
@@ -152,6 +159,7 @@ export const AIChat: React.FC = () => {
       setError(requestError instanceof Error ? requestError.message : 'Unable to send your message. Please try again.');
     } finally {
       setIsSending(false);
+      setPendingQuery(null);
       textareaRef.current?.focus();
     }
   };
@@ -180,7 +188,15 @@ export const AIChat: React.FC = () => {
         </div>
       </header>
 
-      <main className="min-h-0 flex-1 overflow-y-auto px-4 py-8">
+      <main
+        ref={messagesContainerRef}
+        onScroll={(event) => {
+          const element = event.currentTarget;
+          shouldAutoScrollRef.current =
+            element.scrollHeight - element.scrollTop - element.clientHeight < 120;
+        }}
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-8"
+      >
         {messages.length === 0 ? (
           <div className="mx-auto flex min-h-full max-w-3xl flex-col items-center justify-center pb-16 text-center">
             <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-gray-800 bg-gray-900 text-brand-400 shadow-lg shadow-black/20">
@@ -241,6 +257,20 @@ export const AIChat: React.FC = () => {
                 </div>
               );
             })}
+            {isSending && pendingQuery && (
+              <div className="space-y-5" role="status" aria-live="polite">
+                <div className="ml-auto max-w-[88%] rounded-2xl rounded-br-md bg-gray-800 px-4 py-3 text-sm leading-6 text-gray-100 shadow-sm md:max-w-[80%]">
+                  <p className="whitespace-pre-wrap break-words">{pendingQuery}</p>
+                </div>
+                <div className="flex items-center gap-3 text-sm text-gray-400">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-500/10 text-brand-400">
+                    <Bot size={17} />
+                  </span>
+                  <LoaderCircle size={15} className="animate-spin text-brand-400" />
+                  <span>Thinking through your question…</span>
+                </div>
+              </div>
+            )}
             <div ref={messagesEndRef} />
           </div>
         )}
@@ -274,7 +304,7 @@ export const AIChat: React.FC = () => {
               className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-gray-950 transition hover:bg-gray-200 disabled:cursor-not-allowed disabled:bg-gray-700 disabled:text-gray-500"
               onClick={() => void handleSubmit()}
             >
-              <ArrowUp size={18} strokeWidth={2.5} />
+              {isSending ? <LoaderCircle size={18} className="animate-spin" /> : <ArrowUp size={18} strokeWidth={2.5} />}
             </button>
           </div>
           {error && <p id="chat-error" role="alert" className="mt-2 px-4 text-sm text-red-400">{error}</p>}
