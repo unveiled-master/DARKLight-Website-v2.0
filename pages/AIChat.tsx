@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUp, Bot, Check, Copy, LoaderCircle, Sparkles } from 'lucide-react';
+import { ArrowUp, Bot, Check, Copy, Loader2, Sparkles } from 'lucide-react';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeHighlight from 'rehype-highlight';
@@ -266,7 +266,7 @@ export const AIChat: React.FC = () => {
                   <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-500/10 text-brand-400">
                     <Bot size={17} />
                   </span>
-                  <LoaderCircle size={15} className="animate-spin text-brand-400" />
+                  <Loader2 size={15} className="animate-spin text-brand-400" />
                   <span>Thinking through your question…</span>
                 </div>
               </div>
@@ -304,7 +304,7 @@ export const AIChat: React.FC = () => {
               className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-gray-950 transition hover:bg-gray-200 disabled:cursor-not-allowed disabled:bg-gray-700 disabled:text-gray-500"
               onClick={() => void handleSubmit()}
             >
-              {isSending ? <LoaderCircle size={18} className="animate-spin" /> : <ArrowUp size={18} strokeWidth={2.5} />}
+              {isSending ? <Loader2 size={18} className="animate-spin" /> : <ArrowUp size={18} strokeWidth={2.5} />}
             </button>
           </div>
           {error && <p id="chat-error" role="alert" className="mt-2 px-4 text-sm text-red-400">{error}</p>}
