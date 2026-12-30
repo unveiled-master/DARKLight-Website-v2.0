@@ -16,6 +16,29 @@ const LEGACY_CHAT_STORAGE_KEY = 'darklight-ai-chat-v1';
 const STREAM_CHARS_PER_TICK = 4;
 const STREAM_INTERVAL_MS = 12;
 
+const markdownComponents = {
+  h1: ({ ...props }) => <h1 className="mb-4 mt-7 text-2xl font-bold tracking-tight text-white first:mt-0" {...props} />,
+  h2: ({ ...props }) => <h2 className="mb-3 mt-6 text-xl font-semibold tracking-tight text-white first:mt-0" {...props} />,
+  h3: ({ ...props }) => <h3 className="mb-2 mt-5 text-lg font-semibold text-white first:mt-0" {...props} />,
+  p: ({ ...props }) => <p className="mb-4 leading-7 last:mb-0" {...props} />,
+  ul: ({ ...props }) => <ul className="mb-4 list-disc space-y-1.5 pl-6 marker:text-brand-400" {...props} />,
+  ol: ({ ...props }) => <ol className="mb-4 list-decimal space-y-1.5 pl-6 marker:font-semibold marker:text-brand-400" {...props} />,
+  li: ({ ...props }) => <li className="pl-1 leading-7" {...props} />,
+  a: ({ ...props }) => <a className="text-brand-400 underline decoration-brand-400/40 underline-offset-4 hover:text-brand-300" target="_blank" rel="noreferrer" {...props} />,
+  blockquote: ({ ...props }) => <blockquote className="my-4 border-l-2 border-brand-400/70 bg-gray-900/70 py-2 pl-4 pr-3 text-gray-300" {...props} />,
+  hr: ({ ...props }) => <hr className="my-6 border-gray-800" {...props} />,
+  table: ({ ...props }) => <div className="my-5 overflow-x-auto rounded-xl border border-gray-800"><table className="w-full border-collapse text-left text-sm" {...props} /></div>,
+  th: ({ ...props }) => <th className="whitespace-nowrap border-b border-gray-700 bg-gray-900 px-3 py-2.5 font-semibold text-gray-100" {...props} />,
+  td: ({ ...props }) => <td className="border-b border-gray-800 px-3 py-2.5 align-top text-gray-300 last:border-b-0" {...props} />,
+  pre: ({ ...props }) => <pre className="my-4 overflow-x-auto rounded-xl border border-gray-800 bg-[#0d1117] p-4 text-[13px] leading-6" {...props} />,
+  code: ({ className, children, ...props }) => (
+    <code className={className ?? 'rounded bg-gray-800/90 px-1.5 py-0.5 font-mono text-[0.9em] text-brand-200'} {...props}>
+      {children}
+    </code>
+  ),
+  strong: ({ ...props }) => <strong className="font-semibold text-white" {...props} />,
+};
+
 export const AIChat: React.FC = () => {
   const [draft, setDraft] = useState('');
   const [error, setError] = useState('');
@@ -190,8 +213,12 @@ export const AIChat: React.FC = () => {
                       <span className="text-sm font-semibold text-gray-200">Darklight AI</span>
                     </div>
 
-                    <div className="markdown-answer min-w-0 break-words text-[14px] leading-7 text-gray-200 md:text-[15px]">
-                      <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHighlight]}>
+                    <div className="min-w-0 break-words text-[14px] leading-7 text-gray-200 md:text-[15px]">
+                      <ReactMarkdown
+                        remarkPlugins={[remarkGfm]}
+                        rehypePlugins={[rehypeHighlight]}
+                        components={markdownComponents}
+                      >
                         {visibleAnswer}
                       </ReactMarkdown>
                       {isStreaming && <span className="ml-0.5 inline-block h-4 w-1.5 translate-y-0.5 animate-pulse rounded-sm bg-brand-400" aria-label="Generating response" />}
