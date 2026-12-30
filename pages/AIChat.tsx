@@ -1,39 +1,53 @@
-import React, { useEffect, useState } from 'react';
-import { ArrowUp, Bot } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowUp, Bot, Check, Copy, Sparkles } from 'lucide-react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import rehypeHighlight from 'rehype-highlight';
+import 'highlight.js/styles/github-dark.css';
 
-type Source = {
-  filename?: string;
-  pageNumber?: number;
-  content?: string;
-};
-
-type ChatResult = {
+type ChatMessage = {
+  id: string;
   query: string;
   answer: string;
-  sources: Source[];
 };
 
-const CHAT_STORAGE_KEY = 'darklight-ai-chat-v1';
+const CHAT_STORAGE_KEY = 'darklight-ai-chat-v2';
+const LEGACY_CHAT_STORAGE_KEY = 'darklight-ai-chat-v1';
+const STREAM_CHARS_PER_TICK = 4;
+const STREAM_INTERVAL_MS = 12;
 
 export const AIChat: React.FC = () => {
-  const [draft, setDraft] = useState('what is digitalin');
+  const [draft, setDraft] = useState('');
   const [error, setError] = useState('');
   const [isSending, setIsSending] = useState(false);
-  const [messages, setMessages] = useState<ChatResult[]>([]);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [visibleAnswers, setVisibleAnswers] = useState<Record<string, string>>({});
+  const [streamingMessageId, setStreamingMessageId] = useState<string | null>(null);
   const [hasLoadedChat, setHasLoadedChat] = useState(false);
+  const [copiedMessageId, setCopiedMessageId] = useState<string | null>(null);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(CHAT_STORAGE_KEY);
+      const saved = localStorage.getItem(CHAT_STORAGE_KEY)
+        ?? localStorage.getItem(LEGACY_CHAT_STORAGE_KEY);
       if (!saved) return;
+
       const parsed: unknown = JSON.parse(saved);
       if (Array.isArray(parsed)) {
-        setMessages(parsed.filter((item): item is ChatResult =>
-          item && typeof item.query === 'string' && typeof item.answer === 'string' && Array.isArray(item.sources),
-        ));
+        const restored = parsed
+          .filter((item) => item && typeof item.query === 'string' && typeof item.answer === 'string')
+          .map((item, index) => ({
+            id: typeof item.id === 'string' ? item.id : `restored-${index}-${Date.now()}`,
+            query: item.query as string,
+            answer: item.answer as string,
+          }));
+        setMessages(restored);
+        setVisibleAnswers(Object.fromEntries(restored.map((message) => [message.id, message.answer])));
       }
     } catch {
-      // Ignore unavailable storage or invalid saved data and start with an empty chat.
+      // Start with an empty chat if storage is unavailable or invalid.
     } finally {
       setHasLoadedChat(true);
     }
@@ -44,33 +58,58 @@ export const AIChat: React.FC = () => {
     try {
       localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(messages));
     } catch {
-      // The current chat remains usable if browser storage is full or unavailable.
+      // Keep the current chat usable if browser storage is unavailable.
     }
   }, [messages, hasLoadedChat]);
 
+  useEffect(() => {
+    if (!streamingMessageId) return;
+    const message = messages.find((item) => item.id === streamingMessageId);
+    if (!message) {
+      setStreamingMessageId(null);
+      return;
+    }
+
+    let position = 0;
+    const timer = window.setInterval(() => {
+      position = Math.min(position + STREAM_CHARS_PER_TICK, message.answer.length);
+      setVisibleAnswers((current) => ({ ...current, [message.id]: message.answer.slice(0, position) }));
+      if (position >= message.answer.length) {
+        window.clearInterval(timer);
+        setStreamingMessageId(null);
+      }
+    }, STREAM_INTERVAL_MS);
+
+    return () => window.clearInterval(timer);
+  }, [streamingMessageId, messages]);
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: streamingMessageId ? 'auto' : 'smooth' });
+  }, [messages, visibleAnswers, streamingMessageId]);
+
   const handleSubmit = async () => {
     const query = draft.trim();
-    if (!query || isSending) return;
+    if (!query || isSending || streamingMessageId) return;
     if (query.length > 4000) {
       setError('Messages must be 4,000 characters or fewer.');
       return;
     }
 
     setError('');
+    setDraft('');
     setIsSending(true);
-    const data = {
-      query,
-      topK: 2,
-    };
+
     try {
       const queryUrl = import.meta.env.VITE_RAG_QUERY_URL;
       if (!queryUrl) throw new Error('Missing VITE_RAG_QUERY_URL in the environment.');
+
       const response = await fetch(queryUrl, {
-        method: 'post',
+        method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ query, topK: 2 }),
       });
       const json = await response.json();
+
       if (!response.ok) {
         const details = Array.isArray(json?.message) ? json.message.join(' ') : json?.message;
         throw new Error(details || 'Unable to send your message. Please try again.');
@@ -78,104 +117,143 @@ export const AIChat: React.FC = () => {
       if (typeof json?.answer !== 'string') {
         throw new Error('The response did not include an answer. Please try again.');
       }
-      setMessages((current) => [...current, {
-        query,
-        answer: json.answer,
-        sources: Array.isArray(json.sources) ? json.sources : [],
-      }]);
+
+      const id = typeof crypto !== 'undefined' && 'randomUUID' in crypto
+        ? crypto.randomUUID()
+        : `message-${Date.now()}`;
+      setMessages((current) => [...current, { id, query, answer: json.answer }]);
+      setVisibleAnswers((current) => ({ ...current, [id]: '' }));
+      setStreamingMessageId(id);
     } catch (requestError) {
+      setDraft(query);
       setError(requestError instanceof Error ? requestError.message : 'Unable to send your message. Please try again.');
     } finally {
       setIsSending(false);
+      textareaRef.current?.focus();
     }
-  }
+  };
+
+  const copyAnswer = async (message: ChatMessage) => {
+    try {
+      await navigator.clipboard.writeText(message.answer);
+      setCopiedMessageId(message.id);
+      window.setTimeout(() => setCopiedMessageId((current) => current === message.id ? null : current), 1600);
+    } catch {
+      setError('Could not copy this response. Check your browser clipboard permissions.');
+    }
+  };
 
   return (
-    <section className="flex h-screen min-h-screen flex-col bg-gray-950">
-      <header className="flex h-14 shrink-0 items-center px-4 md:px-6">
+    <section className="flex h-screen min-h-screen flex-col overflow-hidden bg-gray-950 text-gray-100">
+      <header className="z-10 flex h-14 shrink-0 items-center border-b border-gray-800/80 bg-gray-950/95 px-4 backdrop-blur md:px-6">
         <div className="flex items-center gap-2.5 text-white">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500/15 text-brand-400">
             <Bot size={19} />
           </span>
-          <span className="text-sm font-semibold">Darklight Ai</span>
+          <span className="text-sm font-semibold tracking-tight">Darklight AI</span>
+          <span className="ml-1 hidden items-center gap-1 rounded-full border border-gray-800 px-2 py-0.5 text-[10px] font-medium text-gray-500 sm:inline-flex">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Knowledge assistant
+          </span>
         </div>
       </header>
 
-      <main className={`min-h-0 flex-1 overflow-y-auto px-4 ${messages.length ? 'py-8' : 'flex flex-col items-center justify-center pb-32'}`}>
-        {messages.length ? (
-          <div className="mx-auto w-full max-w-3xl space-y-6">
-            {messages.map((message, messageIndex) => (
-              <div key={`${messageIndex}-${message.query}`} className="space-y-6">
-                <div className="ml-auto max-w-[85%] rounded-2xl bg-gray-800 px-4 py-3 text-sm leading-6 text-gray-100">
-                  {message.query}
-                </div>
-                <article className="rounded-2xl border border-gray-800 bg-gray-900/70 p-5 text-sm leading-7 text-gray-200">
-                  <div className="mb-3 flex items-center gap-2 text-brand-400">
-                    <Bot size={18} />
-                    <span className="font-semibold">Darklight Ai</span>
-                  </div>
-                  <p className="whitespace-pre-wrap">{message.answer}</p>
-                  {message.sources.length > 0 && (
-                    <div className="mt-5 border-t border-gray-800 pt-4">
-                      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-400">Sources</h2>
-                      <ul className="space-y-2">
-                        {message.sources.map((source, index) => (
-                          <li key={`${source.filename ?? 'source'}-${source.pageNumber ?? index}`} className="rounded-lg bg-gray-950/70 px-3 py-2 text-xs text-gray-400">
-                            <p className="font-medium text-gray-300">
-                              {source.filename || `Source ${index + 1}`}
-                              {typeof source.pageNumber === 'number' && ` (page ${source.pageNumber})`}
-                            </p>
-                            {source.content && <p className="mt-1 line-clamp-3">{source.content}</p>}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </article>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <>
-            <div className="mb-8 flex h-14 w-14 items-center justify-center rounded-2xl border border-gray-800 bg-gray-900 text-brand-400">
-              <Bot size={28} strokeWidth={1.6} />
+      <main className="min-h-0 flex-1 overflow-y-auto px-4 py-8">
+        {messages.length === 0 ? (
+          <div className="mx-auto flex min-h-full max-w-3xl flex-col items-center justify-center pb-16 text-center">
+            <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-gray-800 bg-gray-900 text-brand-400 shadow-lg shadow-black/20">
+              <Sparkles size={29} strokeWidth={1.5} />
             </div>
-            <h1 className="text-center text-2xl font-semibold tracking-tight text-gray-100 md:text-3xl">
+            <h1 className="text-2xl font-semibold tracking-tight text-gray-100 md:text-3xl">
               What can I help with?
             </h1>
-          </>
+            <p className="mt-3 max-w-md text-sm leading-6 text-gray-500">
+              Ask a question about microcontrollers, electronics, or anything in the Darklight knowledge base.
+            </p>
+          </div>
+        ) : (
+          <div className="mx-auto w-full max-w-3xl space-y-8 pb-8">
+            {messages.map((message) => {
+              const isStreaming = streamingMessageId === message.id;
+              const visibleAnswer = visibleAnswers[message.id] ?? message.answer;
+
+              return (
+                <div key={message.id} className="space-y-5">
+                  <div className="ml-auto max-w-[88%] rounded-2xl rounded-br-md bg-gray-800 px-4 py-3 text-sm leading-6 text-gray-100 shadow-sm md:max-w-[80%]">
+                    <p className="whitespace-pre-wrap break-words">{message.query}</p>
+                  </div>
+
+                  <article className="group/answer min-w-0">
+                    <div className="mb-3 flex items-center gap-2 text-brand-400">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-500/10">
+                        <Bot size={17} />
+                      </span>
+                      <span className="text-sm font-semibold text-gray-200">Darklight AI</span>
+                    </div>
+
+                    <div className="markdown-answer min-w-0 break-words text-[14px] leading-7 text-gray-200 md:text-[15px]">
+                      <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHighlight]}>
+                        {visibleAnswer}
+                      </ReactMarkdown>
+                      {isStreaming && <span className="ml-0.5 inline-block h-4 w-1.5 translate-y-0.5 animate-pulse rounded-sm bg-brand-400" aria-label="Generating response" />}
+                    </div>
+
+                    {!isStreaming && (
+                      <div className="mt-3 flex items-center">
+                        <button
+                          type="button"
+                          onClick={() => copyAnswer(message)}
+                          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs text-gray-500 transition hover:bg-gray-900 hover:text-gray-200"
+                          aria-label="Copy response"
+                        >
+                          {copiedMessageId === message.id ? <Check size={14} /> : <Copy size={14} />}
+                          {copiedMessageId === message.id ? 'Copied' : 'Copy'}
+                        </button>
+                      </div>
+                    )}
+                  </article>
+                </div>
+              );
+            })}
+            <div ref={messagesEndRef} />
+          </div>
         )}
       </main>
 
-      <div className="w-full shrink-0 px-4 pb-6 md:pb-8">
+      <footer className="w-full shrink-0 px-4 pb-5 pt-2 md:pb-7">
         <div className="mx-auto max-w-3xl">
-          <label htmlFor="chat-message" className="sr-only">Message Darklight Ai</label>
-          <div className="flex items-end gap-3 rounded-3xl border border-gray-700 bg-gray-900 px-4 py-3 shadow-xl shadow-black/20 focus-within:border-gray-500">
+          <label htmlFor="chat-message" className="sr-only">Message Darklight AI</label>
+          <div className="flex items-end gap-3 rounded-3xl border border-gray-700/90 bg-gray-900 px-4 py-3 shadow-xl shadow-black/20 transition focus-within:border-gray-500">
             <textarea
+              ref={textareaRef}
               id="chat-message"
               rows={1}
               maxLength={4000}
               value={draft}
               onChange={(event) => setDraft(event.target.value)}
               onKeyDown={(event) => {
-                if (event.key === 'Enter' && !event.shiftKey) event.preventDefault();
+                if (event.key === 'Enter' && !event.shiftKey) {
+                  event.preventDefault();
+                  void handleSubmit();
+                }
               }}
-              placeholder="Message Darklight Ai"
+              placeholder="Message Darklight AI"
               className="max-h-40 min-h-7 flex-1 resize-none bg-transparent py-1 text-sm leading-6 text-gray-100 outline-none placeholder:text-gray-500"
+              aria-describedby={error ? 'chat-error' : undefined}
             />
             <button
               type="button"
               aria-label="Send message"
-              disabled={!draft.trim() || isSending}
+              disabled={!draft.trim() || isSending || Boolean(streamingMessageId)}
               className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-gray-950 transition hover:bg-gray-200 disabled:cursor-not-allowed disabled:bg-gray-700 disabled:text-gray-500"
-              onClick={handleSubmit}
+              onClick={() => void handleSubmit()}
             >
               <ArrowUp size={18} strokeWidth={2.5} />
             </button>
           </div>
-          {error && <p role="alert" className="mt-2 px-4 text-sm text-red-400">{error}</p>}
+          {error && <p id="chat-error" role="alert" className="mt-2 px-4 text-sm text-red-400">{error}</p>}
+          <p className="mt-2 text-center text-[11px] text-gray-600">Darklight AI can make mistakes. Check important information.</p>
         </div>
-      </div>
+      </footer>
     </section>
   );
 };
