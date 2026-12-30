@@ -25,8 +25,6 @@ function AppShell() {
 
   // Keyboard shortcut for search
   useEffect(() => {
-    if (isAIChatPage) return;
-
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault();
@@ -41,16 +39,14 @@ function AppShell() {
   }, [isAIChatPage]);
 
   return (
-    <div className={`min-h-screen bg-gray-950 text-gray-100 font-sans ${isAIChatPage ? '' : 'flex flex-col'}`}>
-      {!isAIChatPage && (
-        <Header
-          onOpenSearch={() => setIsSearchOpen(true)}
-          mobileMenuOpen={mobileMenuOpen}
-          setMobileMenuOpen={setMobileMenuOpen}
-        />
-      )}
+    <div className={`${isAIChatPage ? 'h-[100dvh] overflow-hidden' : 'min-h-screen'} flex flex-col bg-gray-950 text-gray-100 font-sans`}>
+      <Header
+        onOpenSearch={() => setIsSearchOpen(true)}
+        mobileMenuOpen={mobileMenuOpen}
+        setMobileMenuOpen={setMobileMenuOpen}
+      />
 
-      <main className={isAIChatPage ? 'h-screen' : 'flex-grow'}>
+      <main className={isAIChatPage ? 'min-h-0 flex-1' : 'flex-grow'}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/learn/:pageSlug" element={<Learn />} />
@@ -68,10 +64,10 @@ function AppShell() {
 
       {!isAIChatPage && <Footer />}
 
-      {!isAIChatPage && <Search
+      <Search
         isOpen={isSearchOpen}
         onClose={() => setIsSearchOpen(false)}
-      />}
+      />
     </div>
   );
 }
