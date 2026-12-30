@@ -175,7 +175,7 @@ export const AIChat: React.FC = () => {
   };
 
   return (
-    <section className="flex h-screen min-h-screen flex-col overflow-hidden bg-gray-950 text-gray-100">
+    <section className="flex h-[100dvh] min-h-[100dvh] flex-col overflow-hidden bg-gray-950 text-gray-100">
       <header className="z-10 flex h-14 shrink-0 items-center border-b border-gray-800/80 bg-gray-950/95 px-4 backdrop-blur md:px-6">
         <div className="flex items-center gap-2.5 text-white">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500/15 text-brand-400">
