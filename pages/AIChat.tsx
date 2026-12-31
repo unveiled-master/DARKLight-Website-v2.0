@@ -51,6 +51,12 @@ export const AIChat: React.FC = () => {
   const shouldAutoScrollRef = useRef(true);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
+  useEffect(() => {
+    // Remove chat history saved by earlier versions of the AI chat.
+    localStorage.removeItem('darklight-ai-chat-v2');
+    localStorage.removeItem('darklight-ai-chat-v1');
+  }, []);
+
   // Message persistence is disabled: chat messages remain in memory only for this page session.
 
   useEffect(() => {
