@@ -11,8 +11,6 @@ type ChatMessage = {
   answer: string;
 };
 
-const CHAT_STORAGE_KEY = 'darklight-ai-chat-v2';
-const LEGACY_CHAT_STORAGE_KEY = 'darklight-ai-chat-v1';
 const STREAM_CHARS_PER_TICK = 4;
 const STREAM_INTERVAL_MS = 12;
 
@@ -47,46 +45,13 @@ export const AIChat: React.FC = () => {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [visibleAnswers, setVisibleAnswers] = useState<Record<string, string>>({});
   const [streamingMessageId, setStreamingMessageId] = useState<string | null>(null);
-  const [hasLoadedChat, setHasLoadedChat] = useState(false);
   const [copiedMessageId, setCopiedMessageId] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const messagesContainerRef = useRef<HTMLElement>(null);
   const shouldAutoScrollRef = useRef(true);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(CHAT_STORAGE_KEY)
-        ?? localStorage.getItem(LEGACY_CHAT_STORAGE_KEY);
-      if (!saved) return;
-
-      const parsed: unknown = JSON.parse(saved);
-      if (Array.isArray(parsed)) {
-        const restored = parsed
-          .filter((item) => item && typeof item.query === 'string' && typeof item.answer === 'string')
-          .map((item, index) => ({
-            id: typeof item.id === 'string' ? item.id : `restored-${index}-${Date.now()}`,
-            query: item.query as string,
-            answer: item.answer as string,
-          }));
-        setMessages(restored);
-        setVisibleAnswers(Object.fromEntries(restored.map((message) => [message.id, message.answer])));
-      }
-    } catch {
-      // Start with an empty chat if storage is unavailable or invalid.
-    } finally {
-      setHasLoadedChat(true);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (!hasLoadedChat) return;
-    try {
-      localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(messages));
-    } catch {
-      // Keep the current chat usable if browser storage is unavailable.
-    }
-  }, [messages, hasLoadedChat]);
+  // Message persistence is disabled: chat messages remain in memory only for this page session.
 
   useEffect(() => {
     if (!streamingMessageId) return;
@@ -176,18 +141,6 @@ export const AIChat: React.FC = () => {
 
   return (
     <section className="flex h-full min-h-0 flex-col overflow-hidden bg-gray-950 text-gray-100">
-      <header className="z-10 flex h-14 shrink-0 items-center border-b border-gray-800/80 bg-gray-950/95 px-4 backdrop-blur md:px-6">
-        <div className="flex items-center gap-2.5 text-white">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500/15 text-brand-400">
-            <Bot size={19} />
-          </span>
-          <span className="text-sm font-semibold tracking-tight">Darklight AI</span>
-          <span className="ml-1 hidden items-center gap-1 rounded-full border border-gray-800 px-2 py-0.5 text-[10px] font-medium text-gray-500 sm:inline-flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Knowledge assistant
-          </span>
-        </div>
-      </header>
-
       <main
         ref={messagesContainerRef}
         onScroll={(event) => {
